@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* هدر */
+  .header {
+    text-align: center;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 25px;
+    padding: 20px 30px;
+    border: 2px solid rgba(255,215,0,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .header img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    border: 3px solid #ffd700;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    margin-bottom: 8px;
+  }
+
+  .header h2 {
+    font-size: 1.2rem;
+    color: #90e0ef;
+    font-weight: 700;
+  }
+
+  .header .teacher {
+    font-size: 1.1rem;
+    color: #ffb703;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  /* منو */
+  #menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .menu-btn {
+    padding: 16px 22px;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    color: #fff;
+    text-align: right;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .menu-btn:hover { transform: scale(1.03); filter: brightness(1.15); }
+  .menu-btn:active { transform: scale(0.98); }
+
+  /* رنگ‌بندی دکمه‌ها */
+  .c1 { background: linear-gradient(135deg, #e63946, #b5179e); }
+  .c2 { background: linear-gradient(135deg, #f77f00, #d62828); }
+  .c3 { background: linear-gradient(135deg, #2a9d8f, #0077b6); }
+  .c4 { background: linear-gradient(135deg, #7209b7, #3a0ca3); }
+  .c5 { background: linear-gradient(135deg, #118ab2, #06d6a0); }
+  .c6 { background: linear-gradient(135deg, #ef476f, #ffd166); color:#1a1a1a; }
+  .c7 { background: linear-gradient(135deg, #06d6a0, #118ab2); }
+  .c8 { background: linear-gradient(135deg, #8338ec, #ff006e); }
+  .c9 { background: linear-gradient(135deg, #3a86ff, #8338ec); }
+  .c10 { background: linear-gradient(135deg, #fb5607, #ffbe0b); color:#1a1a1a; }
+
+  /* صفحه کارت */
+  #cardScreen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .back-btn {
+    background: linear-gradient(135deg, #555, #222);
+    color: #fff;
+    border: 2px solid #ffd700;
+    border-radius: 14px;
+    padding: 10px 20px;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.2s;
+  }
+  .back-btn:hover { transform: scale(1.05); }
+
+  .counter {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffd700;
+    background: rgba(0,0,0,0.35);
+    padding: 8px 18px;
+    border-radius: 12px;
+  }
+
+  /* صحنه کارت */
+  .flashcard-scene {
+    width: 100%;
+    height: 420px;
+    perspective: 1200px;
+    margin-bottom: 20px;
+  }
+
+  .flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 25px;
+    padding: 35px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    overflow-y: auto;
+  }
+
+  .front {
+    background: linear-gradient(145deg, #1e3c72, #2a5298);
+    border: 3px solid #ffd700;
+  }
+
+  .back {
+    background: linear-gradient(145deg, #134e4a, #0f766e);
+    border: 3px solid #90e0ef;
+    transform: rotateY(180deg);
+  }
+
+  .face .label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.15);
+    color: #ffd700;
+  }
+
+  .back .label { color: #90e0ef; }
+
+  .face .text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.9;
+    color: #fff;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .front .text { font-size: 1.35rem; }
+
+  .tap-hint {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    color: #ffd700;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 18px;
+    border-radius: 15px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+
+  /* دکمه‌های ناوبری */
+  .nav-buttons {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    flex: 1;
+    max-width: 200px;
+    padding: 14px 20px;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .nav-btn:hover { transform: scale(1.04); filter: brightness(1.15); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .prev-btn { background: linear-gradient(135deg, #f77f00, #d62828); }
+  .next-btn { background: linear-gradient(135deg, #2a9d8f, #0077b6); }
+
+  /* اسکرول‌بار زیبا */
+  .face .text::-webkit-scrollbar { width: 6px; }
+  .face .text::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.3rem; }
+    .header h2 { font-size: 1rem; }
+    .face .text { font-size: 1.05rem; }
+    .front .text { font-size: 1.1rem; }
+    .flashcard-scene { height: 380px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- هدر -->
+<div class="header">
+  <img src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو">
+  <h1>چالش کارت دین و زندگی پایه دهم مشترک</h1>
+  <h2>درس هشتم: آهنگ سفر، کتاب دین و زندگی</h2>
+  <div class="teacher">تهیه و تنظیم کننده: زهره دلفان استان لرستان</div>
+</div>
+
+<!-- منوی اصلی -->
+<div id="menu">
+  <button class="menu-btn c1" onclick="openDeck(0)">📖 بخش ۱: تدبر در آیات قرآن و حدیث</button>
+  <button class="menu-btn c2" onclick="openDeck(1)">✅ بخش ۲: درستی یا نادرستی گزاره‌ها</button>
+  <button class="menu-btn c3" onclick="openDeck(2)">🔘 بخش ۳: گزینه صحیح را انتخاب کنید</button>
+  <button class="menu-btn c4" onclick="openDeck(3)">📝 بخش ۴: اصطلاحات را تعریف کنید</button>
+  <button class="menu-btn c5" onclick="openDeck(4)">📚 بخش ۵: درک مطلب</button>
+  <button class="menu-btn c6" onclick="openDeck(5)">🔗 بخش ۶: ارتباط مفاهیم را کشف کنید</button>
+  <button class="menu-btn c7" onclick="openDeck(6)">💬 بخش ۷: پاسخ کوتاه بدهید</button>
+  <button class="menu-btn c8" onclick="openDeck(7)">✍️ بخش ۸: پاسخ تشریحی بدهید</button>
+  <button class="menu-btn c9" onclick="openDeck(8)">💡 بخش ۹: اندیشه و تحقیق</button>
+  <button class="menu-btn c10" onclick="openDeck(9)">🔄 مرور تمام سوالات</button>
+</div>
+
+<!-- صفحه کارت -->
+<div id="cardScreen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="backToMenu()">⬅ بازگشت به منو</button>
+    <div class="counter" id="counter">1 / 1</div>
+  </div>
+
+  <div class="flashcard-scene">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="face front">
+        <div class="label">❓ سوال</div>
+        <div class="text" id="questionText"></div>
+        <div class="tap-hint">👆 برای دیدن پاسخ ضربه بزنید</div>
+      </div>
+      <div class="face back">
+        <div class="label">💡 پاسخ</div>
+        <div class="text" id="answerText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn prev-btn" id="prevBtn" onclick="prevCard()">⬅ سوال قبلی</button>
+    <button class="nav-btn next-btn" id="nextBtn" onclick="nextCard()">سوال بعدی ➡</button>
+  </div>
+</div>
+
+<script>
+// داده‌های فلش‌کارت‌ها بر اساس بخش‌های فایل
+const decks = [
+  // بخش 1: تدبر در آیات قرآن و حدیث
+  {
+    title: "تدبر در آیات قرآن و حدیث",
+    cards: [
+      { q: "پیام آیه شریفه «واصبر علی ما اصابک» (برآنچه در این مسیر به تو می‌رسد صبرکن) برای انسان‌ها چیست؟", a: "صبر و شکیبایی لازمه داشتن عزم و اراده قوی در کارهاست." },
+      { q: "حدیث پیامبراکرم (ص): «حاسبوا انفسکم قبل ان تحاسبوا» (به حساب خود رسیدگی کنید، قبل از اینکه به حساب شما برسند) به چه نکته‌ای اشاره دارد؟", a: "به محاسبه و ارزیابی جدی اعمال ما در قیامت." },
+      { q: "فرمایش حضرت علی (ع) که می‌فرماید: «زیرک‌ترین انسان‌ها چه کسی است؟»", a: "کسی که از خود و عمل خود برای بعد از مرگ حساب بکشد." },
+      { q: "طبق آیه شریفه «لقد کان لکم فی رسول الله اسوه حسنه» (به درستی که پیامبر خدا، برای شما سرمشقی نیکوست) پیامبراکرم(ص) سرمشق چه کسانی است؟", a: "برای کسی که به خدا و روز آخرت امید بسته است و خدا را بسیار یاد می‌کند." }
+    ]
+  },
+  // بخش 2: درستی یا نادرستی
+  {
+    title: "درستی یا نادرستی گزاره‌ها",
+    cards: [
+      { q: "گزاره: یکی از بهترین زمان‌های محاسبه سالانه، شب‌های قدر ماه مبارک رمضان است. (ص)", a: "درست است." },
+      { q: "گزاره: آنان که عزم قوی دارند، سرنوشت را به دست حوادث می‌سپارند و با قدرت به سوی هدف قدم برمی‌دارند. (غ)", a: "نادرست است. (آنان که عزم قوی دارند، سرنوشت را به دست حوادث نمی‌سپارند)" },
+      { q: "گزاره: وقتی خدا از ما راضی خواهد بود که ما در مسیر رستگاری و خوشبختی خود گام برداریم. (ص)", a: "درست است." },
+      { q: "گزاره: اسوه بودن در اموری است که به طور طبیعی و همواره تغییر می‌کنند. (غ)", a: "نادرست است. (اسوه بودن در اموری است که همواره برای بشر خوب و با ارزش بوده‌اند)" }
+    ]
+  },
+  // بخش 3: گزینه صحیح
+  {
+    title: "گزینه صحیح را انتخاب کنید",
+    cards: [
+      { q: "۱- شناخت عوامل موفقیت و عدم موفقیت مربوط به کدام اقدام در مسیر بندگی خدا است و طبق فرمایش پیامبر(ص) این اقدام چرا باید صورت بگیرد؟\nالف) مراقبت- آشکار شدن حقیقت اعمال در قیامت\nب) مراقبت- حسابرسی بزرگ انسان در قیامت\nج) محاسبه- آشکار شدن حقیقت اعمال در قیامت\nد) محاسبه - حسابرسی بزرگ انسان در قیامت (صحیح)", a: "گزینه د) محاسبه - حسابرسی بزرگ انسان در قیامت" },
+      { q: "۲- باقی ماندن برپیمان با خدا و وفای برعهد،.......... است و انسان در مرحله ......... از مراحل بندگی خدا گام نهاده است.\nالف) علت اطاعت از خدا- دوم\nب) علت اطاعت از خدا- سوم\nج) علت رضایت خدا - سوم (صحیح)\nد) علت رضایت خدا -چهارم", a: "گزینه ج) علت رضایت خدا - سوم" },
+      { q: "۳- کدام حدیث با مفهوم «مراقبت» هماهنگی دارد؟\nالف) کسی که از خود و عمل خود برای بعد از مرگ حساب بکشد", a: "ادامه گزینه‌ها در کارت بعدی: ب) گذشت ایام، آفاتی در پی دارد و موجب از هم گسیختن تصمیم‌ها و کارها می‌شود(صحیح) / ج) به حساب خود رسیدگی کنید، قبل از اینکه به حساب شما برسند / د) چون صبح تا شب به کار و زندگی پرداخت، در شب به خود برگردد" },
+      { q: "۴- «واصبر علی ما اصابک» (برآنچه در این مسیر به تو می‌رسد صبرکن) به کدام مرحله از مراحل بندگی خدا اشاره دارد؟\nالف) محاسبه\nب) مراقبه\nج) عهد بستن با خدا\nد) تصمیم قوی و عزم محکم(صحیح)", a: "گزینه د) تصمیم قوی و عزم محکم" }
+    ]
+  },
+  // بخش 4: اصطلاحات
+  {
+    title: "اصطلاحات را تعریف کنید",
+    cards: [
+      { q: "عزم را تعریف کنید.", a: "عزم به معنای اراده و تصمیم بر انجام کاری است. آدمی با عزم خویش، آنچه را که انتخاب کرده است، عملی می‌سازد." },
+      { q: "مراقبت را تعریف کنید.", a: "این کلمه به معنای زیرنظر گرفتن و توجه دائمی است." }
+    ]
+  },
+  // بخش 5: درک مطلب
+  {
+    title: "درک مطلب",
+    cards: [
+      { q: "متن: حضرت علی (ع) در حدیثی فرمودند: «چون انسان صبح تا شب به کار و زندگی پرداخت، در شب به خود برگردد و بگوید: امروز روزی بود که بر تو گذشت و دیگر بازنمی‌گردد. خدا درباره این روز از تو خواهد پرسید که آن را چگونه گذراندی و در آن چه کردی؟ آیا به یاد او و سپاس از او بودی؟ آیا گره از کار فروبسته مؤمنی گشودی؟ آیا گرد غم از چهره‌ای زدودی؟»\nحدیث امام علی (ع) به کدام‌یک از اقدامات لازم برای رسیدن به خدا اشاره دارد؟", a: "محاسبه و ارزیابی" },
+      { q: "طبق فرمایش امام علی (ع) چه کسانی این کار (محاسبه) را انجام می‌دهند؟", a: "زیرک‌ترین انسان‌ها" },
+      { q: "این کار (محاسبه) چه فایده‌ای برای انسان دارد؟", a: "آنکس که از خود حساب بکشد، عیبش را می‌شناسد و گناهانش را فراموش نمی‌کند، از گناه دوری می‌کند و عیب‌های خود را اصلاح می‌کند." }
+    ]
+  },
+  // بخش 6: ارتباط مفاهیم
+  {
+    title: "ارتباط مفاهیم را کشف کنید",
+    cards: [
+      { q: "ارتباط مفهوم «الف - تلاش برای انجام فرمان خدا» با کدام مورد است؟", a: "تصمیم قوی و عزم محکم - 1" },
+      { q: "ارتباط مفهوم «ب - شناخت عوامل موفقیت» با کدام مورد است؟", a: "عهد بستن با خدا - 2" },
+      { q: "ارتباط مفهوم «ج - عملی ساختن انتخاب» با کدام مورد است؟", a: "مراقبت - 3" },
+      { q: "ارتباط مفهوم «د - توجه دائمی» با کدام مورد است؟", a: "محاسبه و ارزیابی - 4" }
+    ]
+  },
+  // بخش 7: پاسخ کوتاه
+  {
+    title: "پاسخ کوتاه بدهید",
+    cards: [
+      { q: "اقداماتی که برای گام گذاشتن در راه خدا و ثابت قدم ماندن در این مسیر لازم است، نام ببرید؟", a: "۱- تصمیم قوی و عزم محکم برای حرکت ۲- عهد بستن با خدا ۳- مراقبت ۴- محاسبه و ارزیابی" },
+      { q: "آثار عزم قوی را نام ببرید؟", a: "استواری بر هدف، شکیبایی و تحمل سختی‌ها برای رسیدن به آن هدف، از آثار عزم قوی است." },
+      { q: "آیا عزم و اراده انسان‌ها یکسان است؟ چه رابطه‌ای میان «عزم» و «رسیدن به هدف» وجود دارد؟", a: "عزم و اراده انسان‌ها متفاوت است. هر قدر عزم قوی‌تر باشد، رسیدن به هدف آسان‌تر است." },
+      { q: "بهترین زمان برای عهد بستن با خدا چه زمان‌هایی است؟", a: "زمان بعد از نمازها، شب‌های قدر و شب یا روز جمعه زمان‌های خوبی برای عهد بستن با خدا هستند." },
+      { q: "بهتر است عهد و پیمان خود را با خدا در چه زمان‌هایی تکرار کنیم؟ چرا؟", a: "عهد و پیمان خود را در زمان‌های معینی، مانند آخر هر هفته، آخر هر ماه یا شب قدر هر سال، تکرار کنیم تا استحکام بیشتر پیدا کند و به فراموشی سپرده نشود." },
+      { q: "چرا رسول خدا بهترین اسوه و سرمشق برای مومنان است؟", a: "چون ایشان سرمشقی نیکوست، برای کسی که به خدا و روز آخرت امید بسته است و خدا را بسیار یاد می‌کند." },
+      { q: "آیا می‌شود که خدا و رسول خدا به وعده‌های خود عمل نکنند؟ مؤمنان در این‌باره چه می‌گویند؟", a: "خیر. مومنان وقتی سختی‌ها (لشکر دشمن) را دیدند، با اطمینان گفتند: «این همان چیزی است که خدا و رسولش به ما وعده داده بودند و خدا و رسولش راست گفتند.»" },
+      { q: "مهمترین وعده‌هایی که خدا به مؤمنان داده، چیست؟", a: "خداوند وعده داده که صادقان را به خاطر صداقتشان پاداش دهد (پاداش راستی و وفاداری). همچنین وعده نصرت و پیروزی در برابر سختی‌ها نیز در آیه ۲۲ مورد تایید قرار گرفته است." },
+      { q: "اولین کسی که مؤمن باید با او پیمان ببندد، کیست؟", a: "با خداوند." },
+      { q: "چرا مؤمن حقیقی تا پای جان بر عهد خود با خدا ثابت قدم می‌ماند؟", a: "زیرا آنها در عهد خود صادق هستند و برخلاف سست‌عنصران، هیچ‌گونه تغییری در پیمان خود نداده‌اند و بر سر آن ایستاده‌اند." },
+      { q: "مؤمنان درباره چه چیزهایی با خدا عهد می‌بندند؟", a: "درباره اینکه در راه خدا ثابت قدم باشند و بر آن چیزی که با خدا عهد بسته‌اند، وفادار بمانند." },
+      { q: "نتیجه ثابت قدم بودن بر پیمان با خدا چیست؟ خدا در این مورد چه وعده‌هایی می‌دهد؟", a: "نتیجه‌اش دریافت پاداش الهی است." },
+      { q: "خداوند کسانی را که در عهد خود صادق نیستند، چه می‌نامد؟", a: "آنان را منافقین و دورویان می‌نامند." },
+      { q: "باقی ماندن بر پیمان با خدا و شکستن پیمان چه نتیجه‌ای در پی دارد؟", a: "باقی ماندن بر پیمان خود با خدا و وفای به عهد، رضایت خدا را در پی دارد و شکستن پیمان، شرمندگی در مقابل او را به دنبال می‌آورد." },
+      { q: "«عهد» انسان در ابتدا شبیه به چیست و به چه چیز نیازمند است؟", a: "عهدی که ابتدا بسته می‌شود، مانند نوزادی است که باید از او «مراقبت» شود تا با عهدشکنی، آسیب نبیند." },
+      { q: "بعد از مراقبت نوبت به چه کاری می‌رسد؟ هدف از آن چیست؟", a: "بعد از مراقبت، نوبت محاسبه است تا میزان موفقیت و وفاداری به عهد، به دست آید و عوامل موفقیت یا عدم موفقیت، شناخته شود." },
+      { q: "در صورتی که انسان در انجام عهد خود موفق باشد، بهتر است چه کاری انجام دهد؟ چرا؟", a: "بعد از محاسبه اگر معلوم شود که در انجام عهد خود موفق بوده‌ایم، خدا را سپاس می‌گوییم و شکرگزار او می‌شویم؛ زیرا می‌دانیم که او بهترین پشتیبان ما در انجام پیمان است." },
+      { q: "در صورتی که انسان در انجام عهد خود سستی بورزد، باید چه کارهایی انجام دهد؟", a: "اگر معلوم شود که سستی ورزیده‌ایم، خود را سرزنش کنیم و مورد عتاب قرار دهیم و از خداوند طلب بخشش کنیم و با تصمیم قوی‌تر، دوباره با خداوند عهد ببندیم و وارد عمل شویم." },
+      { q: "چه کسانی بهتر می‌توانند پیامبر اکرم (ص) را اسوه خود قرار دهند؟", a: "به خداوند و جهان آخرت ایمان و امید دارند و خداوند را بسیار یاد می‌کنند." },
+      { q: "مقصود از این که رسول خدا (ص) برای مسلمانان اسوه است، چیست؟", a: "بدین معناست که در حد توان از ایشان پیروی کنیم و خود را به راه و روش ایشان نزدیک‌تر نماییم." },
+      { q: "امیرالمؤمنین دربارهٔ چگونگی پیروی از خودشان، به یکی از یاران خود چه فرمودند؟", a: "شما نمی‌توانید در قناعت شبیه من باشید ولی با ورع و کوشش در راه خدا و عفت و درستکاری مرا یاری کنید." }
+    ]
+  },
+  // بخش 8: پاسخ تشریحی
+  {
+    title: "پاسخ تشریحی بدهید",
+    cards: [
+      { q: "انسان‌های دارای عزم ضعیف و انسان‌های دارای عزم قوی را با یکدیگر مقایسه کنید؟", a: "آنان که عزم ضعیفی دارند، در برابر تندباد حوادث، تاب نمی‌آورند و مشکلات راه، آنان را به عقب‌نشینی وادار می‌کند. اما آنان که عزم قوی دارند، سرنوشت را به دست حوادث نمی‌سپارند و با قدرت به سوی هدف قدم برمی‌دارند." },
+      { q: "عهد بستن با خدا به چه معناست؟", a: "کار دیگری که یک انسان مؤمن و آماده حرکت در راه خدا باید انجام دهد، عهد و پیمان بستن با خداست. او با خدای خود پیمان می‌بندد که بکوشد تا آنچه را خداوند فرمان داده انجام دهد و از آنچه که نهی کرده دوری نماید." },
+      { q: "دو اصل «رضایت» و «ناخشنودی» خداوند از انسان، چه زمانی حاصل می‌شود؟", a: "وقتی خدا از ما راضی خواهد بود که ما در مسیر رستگاری و خوشبختی خود گام برداریم؛ و آنگاه از ما ناخشنود خواهد بود که به خود ظلم کنیم و در مسیر هلاکت خود پیش برویم." },
+      { q: "پیام حدیث امام علی (ع) که می‌فرماید: «گذشت ایام، آفاتی در پی دارد و موجب از هم گسیختن تصمیم‌ها و کارها می‌شود» را با مثال توضیح دهید؟", a: "این حدیث به اهمیت مراقبت اشاره دارد. به طور مثال، کسی عهد می‌بندد که هر روز پس از نماز صبح، یک صفحه قرآن بخواند؛ او باید مراقب باشد که امور دیگر، او را به خود مشغول نکند و او را از این تصمیم خود غافل نسازد. او همچنین باید بکوشد عواملی را که سبب سستی در اجرای این تصمیم می‌شود، از سر راه بردارد." },
+      { q: "چرا در مسیر حرکت به سوی هدف، وجود اسوه و الگو برای انسان بسیار ضروری است؟", a: "برای حرکت در مسیر هدف، وجود اسوه و الگوهایی که راه را با موفقیت طی کرده و به مقصد رسیده‌اند، بسیار ضروری است زیرا وجود این الگوها، اولا به ما ثابت می‌کند که این راه موفقیت‌آمیز است ثانیا می‌توان از تجربه آنان استفاده نمود و مانند آنان عمل کرد و از همه مهم‌تر اینکه می‌توان از آنان کمک گرفت و با دنباله‌روی از آنان سریع‌تر به هدف رسید." },
+      { q: "پیامبر اکرم (ص) از چه کسانی به عنوان الگو برای انسان‌ها یاد کرده‌اند؟", a: "پیامبر اکرم نیز همواره از اهل‌بیت به عنوان انسان‌هایی برتر که مسیر زندگی را با موفقیت پیموده‌اند و اسوه قرار دادن آنان موجب رستگاری و نجات انسان می‌شود، یاد کرده و ما را به الگو گرفتن از آنان دعوت کرده است." },
+      { q: "چگونه می‌توان انسان‌های بزرگی را که حدود ۱۴۰۰ سال قبل زندگی کرده‌اند، اسوه قرار داد؟", a: "اسوه‌بودن آن بزرگان مربوط به اموری که به طور طبیعی و با تحولات صنعتی تغییر می‌کنند، نیست. وسایل حمل و نقل، وسایل خانه، امکانات شهری، شکل و جنس پارچه‌ها و لباس‌ها از این قبیل‌اند و نمی‌توان پیامبر را در این امور اسوه قرار داد. اسوه بودن آن بزرگان در اموری است که همواره برای بشر خوب و با ارزش بوده‌اند، عدالت، گذشت، فداکاری، مهربانی، داشتن نظم و برنامه در زندگی و مانند آن از ارزش‌هایی است که همواره مورد احترام بشر بوده و با گذشت زمان، نه تنها جایگاه خود را از دست نداده‌اند، بلکه حتی درک بهتری از آن‌ها نیز به دست آمده است. پیامبر و اهل بیت اسوه‌های انسانیت هستند و انسانیت، دیروز و امروز و فردا ندارد." },
+      { q: "چگونه می‌توان پیامبر(ص) را که یک انسان معصوم است؛ اسوه قرار داد و مانند ایشان عمل کرد؟", a: "ما او را اسوه کامل خود قرار می‌دهیم چون می‌دانیم که هر کاری که انجام داده، درست بوده و مطابق دستور خداوند بوده است. اما اسوه قرار دادن ایشان به این معنا نیست که ما عین او باشیم و در حد ایشان عمل کنیم، بلکه بدین معناست که در حد توان از ایشان پیروی کنیم و خود را به راه و روش ایشان نزدیک‌تر نماییم." }
+    ]
+  },
+  // بخش 9: اندیشه و تحقیق
+  {
+    title: "اندیشه و تحقیق",
+    cards: [
+      { q: "۱- چرا انسان مومن باید برنامه «مراقبت» داشته باشد؟", a: "زیرا شیطان و نفس اماره همواره در کمین انسان هستند تا او را از مسیر حق منحرف کرده و پیمان‌هایش را با خداوند بشکنند. همچنین انسان پیوسته در معرض غفلت، وسوسه‌ها و حوادث روزمره قرار دارد. مؤمن با داشتن برنامه «مراقبت» در طول شبانه‌روز، مواظب رفتار، گفتار و افکار خود است تا از عهد و پیمانی که با خدا بسته فاصله نگیرد و مرتکب گناه و نافرمانی نشود." },
+      { q: "۲- «محاسبه» یعنی چه؟ چگونه باید آن را انجام داد؟ نتیجه آن چیست؟", a: "تعریف محاسبه: ارزیابی و رسیدگی به اعمال و رفتارهای روزانه برای سنجش میزان پایبندی به عهد الهی.\nروش انجام آن: انسان مؤمن در پایان هر روز (به‌ویژه پیش از خواب)، دقایقی با خود خلوت می‌کند و پرونده اعمال آن روز خود را از صبح تا شب مرور می‌نماید.\nنتیجه آن: اگر اعمال نیکی انجام داده و بر پیمانش استوار بوده، خدا را شکر و سپاس می‌گوید و از او توفیق استمرار می‌خواهد. اگر دچار خطا، کوتاهی یا گناهی شده، بلافاصله استغفار و توبه می‌کند و تصمیم می‌گیرد با جبران آن، در روزهای آینده خطا را تکرار نکند." },
+      { q: "۳- چه تفاوتی میان آدم‌های مصمم و دارای قدرت تصمیم با آدم‌هایی که در تصمیم سستی می‌ورزند، وجود دارد؟", a: "افراد مصمم و دارای اراده قوی: هنگامی که به درستی هدفی پی می‌برند، بدون تردید و با توکل بر خدا تصمیم می‌گیرند و وارد عمل می‌شوند. در برابر موانع، سختی‌ها، وسوسه‌ها و تمسخر دیگران پایداری و ثبات قدم نشان می‌دهند. کارهای خود را به موقع انجام می‌دهند و گرفتار «امروز و فردا کردن» نمی‌شوند.\nافراد ضعیف و سست‌اراده در تصمیم: در تصمیم‌گیری‌ها مدام دچار شک، دودلی، تردید و وسواس می‌شوند. با کوچک‌ترین مانع، سختی یا وسوسه‌ای انگیزه خود را از دست داده و عقب‌نشینی می‌کنند. کارها و تصمیم‌های مهم خود را مدام به آینده موکول می‌کنند و پیمان‌های خود را به آسانی می‌شکنند." }
+    ]
+  },
+  // مرور تمام سوالات
+  {
+    title: "مرور تمام سوالات",
+    cards: []
+  }
+];
+
+// ترکیب تمام سوالات برای گزینه مرور
+let allCards = [];
+decks.forEach((deck, idx) => {
+  if (idx < 9) {
+    deck.cards.forEach(card => {
+      allCards.push({ ...card, deckTitle: deck.title });
+    });
+  }
+});
+decks[9].cards = allCards;
+
+let currentDeck = -1;
+let currentCard = 0;
+let audioCtx = null;
+
+// صدای کلیک
+function playSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = 700;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime + 0.12);
+  } catch(e) {}
+}
+
+function openDeck(idx) {
+  playSound();
+  currentDeck = idx;
+  currentCard = 0;
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('cardScreen').style.display = 'flex';
+  showCard();
+}
+
+function backToMenu() {
+  playSound();
+  document.getElementById('cardScreen').style.display = 'none';
+  document.getElementById('menu').style.display = 'flex';
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function showCard() {
+  const deck = decks[currentDeck];
+  const card = deck.cards[currentCard];
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+
+  document.getElementById('questionText').textContent = card.q;
+  document.getElementById('answerText').textContent = card.a;
+  document.getElementById('counter').textContent = (currentCard + 1) + ' / ' + deck.cards.length;
+
+  document.getElementById('prevBtn').disabled = (currentCard === 0);
+  document.getElementById('nextBtn').disabled = (currentCard === deck.cards.length - 1);
+}
+
+function flipCard() {
+  playSound();
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  playSound();
+  const deck = decks[currentDeck];
+  if (currentCard < deck.cards.length - 1) {
+    currentCard++;
+    showCard();
+  }
+}
+
+function prevCard() {
+  playSound();
+  if (currentCard > 0) {
+    currentCard--;
+    showCard();
+  }
+}
+</script>
+
+</body>
+</html>

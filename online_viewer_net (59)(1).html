@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+  }
+
+  /* هدر */
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(0,0,0,0.35);
+    padding: 15px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 2px solid #ffd700;
+    width: 100%;
+    max-width: 800px;
+  }
+  .header img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    border: 3px solid #ffd700;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .header h1 {
+    font-size: 1.8rem;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px #000;
+    margin-bottom: 5px;
+  }
+  .header h2 {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+  .header h3 {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+  }
+
+  /* منوی دکمه‌ها */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+  .menu button {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px #000;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .menu button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+  .menu button:active {
+    transform: scale(0.98);
+  }
+  /* رنگ‌های مختلف دکمه‌ها */
+  .btn-1 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+  .btn-2 { background: linear-gradient(135deg, #2980b9, #1a5276); }
+  .btn-3 { background: linear-gradient(135deg, #27ae60, #1e8449); }
+  .btn-4 { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+  .btn-5 { background: linear-gradient(135deg, #d35400, #a04000); }
+  .btn-6 { background: linear-gradient(135deg, #16a085, #0e6655); }
+  .btn-7 { background: linear-gradient(135deg, #c0392b, #922b21); }
+  .btn-8 { background: linear-gradient(135deg, #2c3e50, #1a252f); }
+  .btn-all { background: linear-gradient(135deg, #f39c12, #d68910); font-size: 1.3rem; }
+
+  /* صفحه فلش‌کارت */
+  .flashcard-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .back-btn {
+    background: linear-gradient(135deg, #7f8c8d, #5d6d7e);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .back-btn:hover { transform: translateY(-2px); }
+  .counter {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 1px 1px 3px #000;
+  }
+
+  /* کارت */
+  .card-container {
+    perspective: 1200px;
+    width: 100%;
+    height: 380px;
+    margin-bottom: 20px;
+  }
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+  }
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border: 3px solid #ffd700;
+  }
+  .card-front {
+    background: linear-gradient(145deg, #2c3e50, #4a6274);
+    color: #fff;
+  }
+  .card-back {
+    background: linear-gradient(145deg, #1e8449, #27ae60);
+    color: #fff;
+    transform: rotateY(180deg);
+  }
+  .card-face .question-text {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    font-weight: bold;
+  }
+  .card-face .answer-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+  .tap-hint {
+    position: absolute;
+    bottom: 15px;
+    font-size: 0.95rem;
+    color: #ffd700;
+    background: rgba(0,0,0,0.4);
+    padding: 6px 15px;
+    border-radius: 20px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* دکمه‌های قبلی/بعدی */
+  .nav-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+  }
+  .nav-buttons button {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    transition: transform 0.2s, opacity 0.2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+  .nav-buttons button:hover { transform: translateY(-2px); }
+  .nav-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .prev-btn { background: linear-gradient(135deg, #e67e22, #d35400); }
+  .next-btn { background: linear-gradient(135deg, #2980b9, #1a5276); }
+
+  /* بخش توضیحات کوچک */
+  .section-label {
+    color: #ffd700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px #000;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.3rem; }
+    .header h2 { font-size: 1rem; }
+    .card-container { height: 320px; }
+    .card-face .question-text { font-size: 1.05rem; }
+    .card-face .answer-text { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- هدر -->
+<div class="header">
+  <img src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو">
+  <h1>چالش کارت دین و زندگی پایه دهم مشترک</h1>
+  <h2>درس چهارم: آینده روشن</h2>
+  <h3>تهیه و تنظیم کننده: زهره دلفان استان لرستان</h3>
+</div>
+
+<!-- منوی اصلی -->
+<div class="menu" id="mainMenu">
+  <button class="btn-1" onclick="openSection(0)">الف - تدبر در آیات قرآن و حدیث (۴ سوال)</button>
+  <button class="btn-2" onclick="openSection(1)">ب - درستی یا نادرستی گزاره‌ها (۴ سوال)</button>
+  <button class="btn-3" onclick="openSection(2)">ب - گزینه درست را انتخاب کنید (۴ سوال)</button>
+  <button class="btn-4" onclick="openSection(3)">ت - اصطلاحات را تعریف کنید (۱ سوال)</button>
+  <button class="btn-5" onclick="openSection(4)">ج - ارتباط مفاهیم را کشف کنید (۴ سوال)</button>
+  <button class="btn-6" onclick="openSection(5)">ج - پاسخ کوتاه (۳ سوال)</button>
+  <button class="btn-7" onclick="openSection(6)">و - پاسخ تشریحی (۷ سوال)</button>
+  <button class="btn-8" onclick="openSection(7)">ه - اندیشه و تحقیق (۳ سوال)</button>
+  <button class="btn-all" onclick="openSection(8)">📚 مرور تمام سوالات (۳۰ سوال)</button>
+</div>
+
+<!-- صفحه فلش‌کارت -->
+<div class="flashcard-screen" id="flashcardScreen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="backToMenu()">🔙 بازگشت به منو</button>
+    <div class="counter" id="counter"></div>
+  </div>
+  <div class="section-label" id="sectionLabel"></div>
+  <div class="card-container">
+    <div class="card" id="flashcard" onclick="flipCard()">
+      <div class="card-face card-front">
+        <div class="question-text" id="questionText"></div>
+        <div class="tap-hint">👆 برای دیدن پاسخ ضربه بزنید</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="answer-text" id="answerText"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-buttons">
+    <button class="prev-btn" id="prevBtn" onclick="prevCard()">⬅ قبلی</button>
+    <button class="next-btn" id="nextBtn" onclick="nextCard()">بعدی ➡</button>
+  </div>
+</div>
+
+<script>
+// داده‌های سوالات بر اساس بخش‌ها
+const sections = [
+  {
+    name: "الف - تدبر در آیات قرآن و حدیث",
+    questions: [
+      { q: "آیه شریفه «قل یحییها الذی انشاها اول مره» (بگو همان که نخستین بار او را پدید آورد) به کدام دسته از دلایل وقوع معاد اشاره دارد؟", a: "دلایل امکان معاد و آفرینش نخستین انسان و جهان" },
+      { q: "آیه شریفه «بلی قادرین علی ان نسوی بنانه» (آری ما قادریم که سرانگشت‌های او را هم سامان دهیم) به کدام دسته از دلایل وقوع معاد اشاره دارد؟", a: "دلایل امکان معاد و تکیه بر قدرت خداوند" },
+      { q: "آیه شریفه «و ما خلقنا السماء و الارض و ما بینهما باطلا» (و ما آسمان و زمین و آنچه را که بین آن دو است، بیهوده نیافریده‌ایم) به کدام استدلال در مورد معاد اشاره دارد؟", a: "معاد لازمه حکمت الهی از دلایل ضرورت معاد" },
+      { q: "آیه شریفه «...ام نجعل المتقین کالفجار» (آیا قرار می‌دهیم مؤمنان را که عمل صالح انجام داده‌اند همانند کسانی که در زمین فساد کرده‌اند یا باتقوایان را مانند فاجران می‌شماریم؟) به چه استدلالی در مورد معاد اشاره دارد؟", a: "به معاد لازمه عدل الهی از دلایل ضرورت معاد" }
+    ]
+  },
+  {
+    name: "ب - درستی یا نادرستی گزاره‌ها",
+    questions: [
+      { q: "قرآن تنها در باره امکان وقوع معاد خبر داده است. (غ)", a: "نادرست (غ)" },
+      { q: "بعید بودن چیزی برای انسان دلیل بر غیرممکن بودن آن است. (غ)", a: "نادرست (غ)" },
+      { q: "اشاره به آفرینش نخستین انسان و جهان، استدلالی بر امکان معاد است. (ص)", a: "درست (ص)" },
+      { q: "در برخی از آیات قرآن، خداوند توجه معتقدان به معاد را به پیدایش نخستین انسان جلب می‌کند. (غ)", a: "نادرست (غ)" }
+    ]
+  },
+  {
+    name: "ب - گزینه درست را انتخاب کنید",
+    questions: [
+      { q: "یکی از دلایل اثبات ............ در قرآن کریم ............ است.", a: "امکان معاد - اشاره به حکمت الهی خداوند (صحيح)" },
+      { q: "لازمه حکمت خداوند چیست؟", a: "پاسخگوی میل به جاودانگی انسان باشد (صحيح)" },
+      { q: "در اندیشه اسلامی، اهمیت و ضرورت بحث از معاد را چه امری اثبات می‌کند و آن را چگونه خبری می‌داند؟", a: "دفع خطر احتمالی - قطعی (صحيح)" },
+      { q: "از این مسأله که پاداش بسیاری از اعمال مانند شهادت در راه خدا در دنیا امکان‌پذیر نیست چه نکته‌ای استنباط می‌شود؟", a: "ضرورت معاد در پرتو عدل الهی (صحيح)" }
+    ]
+  },
+  {
+    name: "ت - اصطلاحات را تعریف کنید",
+    questions: [
+      { q: "حکیم را تعریف کنید.", a: "کسی است که هیچ یک از کارهای او بیهوده و عبث نباشد." }
+    ]
+  },
+  {
+    name: "ج - ارتباط مفاهیم را کشف کنید",
+    questions: [
+      { q: "اهمیت اندیشیدن به معاد ← ؟", a: "ج - دفع خطر احتمالی" },
+      { q: "اثبات امکان معاد ← ؟", a: "الف - تکیه بر قدرت خداوند" },
+      { q: "ضرورت معاد براساس عدل الهی ← ؟", a: "د - یکسان نبودن مؤمنین و مفسدین" },
+      { q: "ضرورت معاد براساس حکمت الهی ← ؟", a: "ب - گرایش به بقاء و جاودانگی" }
+    ]
+  },
+  {
+    name: "ج - به سوالات پاسخ کوتاه بدهید",
+    questions: [
+      { q: "قانون عقلی که همه انسان‌ها در هنگام خطر به آن عمل می‌کنند، چیست؟", a: "دفع خطر احتمالی، لازم است." },
+      { q: "علت پذیرش سخن پیامبران در خصوص وقوع معاد چیست؟", a: "چون پیامبران درستکارترین و راستگوترین مردمان در طول تاریخ بوده‌اند." },
+      { q: "ابیات زیر به کدام قانون عقلی اشاره دارند؟ «اگر طفلی بدو گوید بیارام / که زیر این عسل زهر است در جام / جواز طفل آن سخن دارد / شنیده بلا شک دست از آن دارد»", a: "دفع خطر احتمالی، لازم است." }
+    ]
+  },
+  {
+    name: "و - به سوالات پاسخ تشریحی بدهید",
+    questions: [
+      { q: "قانون عقلی «دفع خطر احتمالی لازم است» را با مثال توضیح دهید.", a: "انسان در مواقعی که احتمال خسارت و امکان خطر می‌دهد، حتی سخن دیوانه و دروغگو را که در شرایط عادی اعتباری ندارد، نادیده نمی‌گیرد و احتیاط می‌کند. مثل خبر وجود سم در غذا. به این قانون کلی که همه از آن پیروی می‌کنیم، دفع خطر احتمالی می‌گویند." },
+      { q: "قرآن کریم چند دسته دلیل برای معاد عرضه کرده است؟ توضیح دهید.", a: "دو دسته: ۱- دلایل «امکان معاد» که آن را امری ممکن و شدنی نشان می‌دهد و ۲- دلایل «ضرورت معاد» که تحقق آن را لازم می‌دانند." },
+      { q: "«آفرینش نخستین انسان و جهان» جز کدام دسته از دلایل وقوع معاد است؟ توضیح دهید.", a: "از دلایل امکان معاد. خداوند در برخی از آیات توجه منکران معاد را به پیدایش نخستین انسان جلب می‌کند و توانایی خود در آفرینش او را تذکر می‌دهد. در این آیات بیان می‌شود که همانگونه که خداوند قادر است انسان را در آغاز خلق کند، می‌تواند بار دیگر نیز او را زنده کند." },
+      { q: "«تکیه بر قدرت خداوند» جز کدام دسته از دلایل وقوع معاد است؟ توضیح دهید.", a: "از دلایل امکان معاد. روش قرآن کریم، توجه دادن مردم به قدرت بی‌پایان خداوند می‌باشد تا آنان فکر نکنند که اگر کاری از آنان ساخته نیست، خداوند هم قادر به انجام آن نمی‌باشد." },
+      { q: "چرا توانایی انسان‌ها قابل مقایسه با توانایی خدا نیست؟", a: "زیرا قدرت انسان محدود است، ولی قدرت خدا بی‌کران، مطلق و نامحدود است. بعید یا دشوار بودن یک کار برای توانایی نامحدود انسان، هرگز به معنای غیرممکن بودن آن برای قدرت بی‌نهایت الهی نیست." },
+      { q: "استدلال ضرورت معاد براساس حکمت الهی را بیان کنید.", a: "اگر خداوند تمایلات و گرایش‌هایی در موجودات قرار داده، امکانات پاسخگویی به آن تمایلات و نیازها را نیز در درون موجودات قرار داده است. و خداوند انسان را به گونه‌ای آفریده است که گرایش به بقاء و جاودانگی دارد و از نابودی گریزان است و همچنین خواهان کمالات و زیبایی‌هاست، اما دنیا و عمر محدود انسان پاسخگوی این گونه خواسته‌ها نیست؛ بنابراین باید جای دیگری که انسان به خواسته‌هایش برسد. در نتیجه: این با حکمت خداوند سازگار نیست که گرایش به زندگی جاوید را در وجود انسان قرار داده است ولی پاسخ مناسبی برای آن قرار نهد. خداوند جهان دیگر را به منظور پاسخ به این نیازها قرار داده است." },
+      { q: "استدلال ضرورت معاد براساس عدل الهی را بیان کنید.", a: "عدل یکی از صفات الهی است. خداوند عادل است و نیکوکاران را با بدکاران برابر قرار نمی‌دهد؛ از این رو خداوند وعده داده است که هرکس را به آنچه استحقاق دارد برساند و حق کسی را ضایع نکند. اما زندگی انسان در دنیا به گونه‌ای است که امکان تحقق این وعده را نمی‌دهد. اگر جهان دیگری نباشد که ظلم را به مجازات واقعی‌اش برساند و حق مظلوم را بستاند، بر نظام عادلانه خداوند ایراد وارد می‌شود." }
+    ]
+  },
+  {
+    name: "ه - اندیشه و تحقیق",
+    questions: [
+      { q: "تعدادی از کارهای نیک و تعدادی از گناهان را که در این دنیا قابل پاداش و مجازات نباشند، ذکر کنید.", a: "کارهای نیک: شهادت در راه خدا، هدایت انسان‌ها، از بین بردن فساد و بی‌بند و باری، کاهش فقر در جامعه. گناهان: جنایت‌های جنگی، ترویج عقاید خرافی، فساد و بی‌بند و باری." },
+      { q: "اگر بحث وجود معاد، دلیلی جز خبر پیامبران نداشتید، آیا آن را می‌پذیرفتید؟ به چه دلیل؟", a: "بله، چون پیامبران عاقل‌ترین و راستگوترین مردمان در طول تاریخ بوده‌اند و با قاطعیت کامل از وقوع معاد خبر داده و نسبت به آن هشدار داده‌اند." },
+      { q: "رابطه میان «آفرینش استعدادها و سرمایه‌های مختلف در وجود انسان» و «ضرورت معاد» را توضیح دهید.", a: "اگر با این همه استعداد که خدا به ما داده خاک شویم و معادی نباشد، آفرینش انسان و جهان عبث خواهد بود و گفتیم که خدا کار عبث نمی‌کند. پس معاد لازمه حکمت خداست." }
+    ]
+  }
+];
+
+// بخش «مرور تمام سوالات» با ادغام همه سوالات (فقط برای مرور، بدون تغییر ساختار اصلی)
+const allQuestions = [];
+sections.forEach((sec, idx) => {
+  sec.questions.forEach(q => {
+    allQuestions.push({ ...q, section: sec.name });
+  });
+});
+sections.push({
+  name: "📚 مرور تمام سوالات",
+  questions: allQuestions
+});
+
+let currentSection = 0;
+let currentIndex = 0;
+let isFlipped = false;
+
+// صدای کلیک
+let audioCtx = null;
+function playClick() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = 800;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.1);
+  } catch(e) {}
+}
+
+function openSection(idx) {
+  playClick();
+  currentSection = idx;
+  currentIndex = 0;
+  isFlipped = false;
+  document.getElementById('mainMenu').style.display = 'none';
+  document.getElementById('flashcardScreen').style.display = 'flex';
+  document.getElementById('sectionLabel').textContent = sections[idx].name;
+  renderCard();
+}
+
+function backToMenu() {
+  playClick();
+  document.getElementById('flashcardScreen').style.display = 'none';
+  document.getElementById('mainMenu').style.display = 'flex';
+}
+
+function renderCard() {
+  const sec = sections[currentSection];
+  const q = sec.questions[currentIndex];
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('answerText').textContent = q.a;
+  document.getElementById('counter').textContent = `${currentIndex + 1} / ${sec.questions.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+  isFlipped = false;
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  document.getElementById('nextBtn').disabled = currentIndex === sec.questions.length - 1;
+}
+
+function flipCard() {
+  playClick();
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function prevCard() {
+  playClick();
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderCard();
+  }
+}
+
+function nextCard() {
+  playClick();
+  const sec = sections[currentSection];
+  if (currentIndex < sec.questions.length - 1) {
+    currentIndex++;
+    renderCard();
+  }
+}
+</script>
+
+</body>
+</html>

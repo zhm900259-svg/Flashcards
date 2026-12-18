@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    color: #fff;
+    padding: 20px 10px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 18px;
+    animation: fadeDown 0.7s ease;
+  }
+
+  .logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    border: 3px solid #ffd700;
+  }
+
+  .main-title {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    line-height: 1.8;
+  }
+
+  .sub-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #7fffd4;
+    margin-top: 4px;
+  }
+
+  .teacher {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 6px;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid #ffd700;
+    border-radius: 30px;
+    padding: 5px 18px;
+    display: inline-block;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== MENU ===== */
+  .menu {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeUp 0.8s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px 22px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+    text-align: right;
+    letter-spacing: 0.2px;
+  }
+
+  .menu-btn:hover { transform: translateY(-3px) scale(1.015); filter: brightness(1.1); }
+  .menu-btn:active { transform: scale(0.98); }
+
+  .menu-btn .count {
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .menu-btn .arrow { font-size: 1.2rem; opacity: 0.85; }
+
+  /* رنگ‌بندی دکمه‌ها */
+  .c1 { background: linear-gradient(135deg, #e53935, #b71c1c); }
+  .c2 { background: linear-gradient(135deg, #fb8c00, #e65100); }
+  .c3 { background: linear-gradient(135deg, #43a047, #1b5e20); }
+  .c4 { background: linear-gradient(135deg, #1e88e5, #0d47a1); }
+  .c5 { background: linear-gradient(135deg, #8e24aa, #4a148c); }
+  .c6 { background: linear-gradient(135deg, #00897b, #004d40); }
+  .c7 { background: linear-gradient(135deg, #d81b60, #880e4f); }
+  .c8 { background: linear-gradient(135deg, #546e7a, #263238); }
+  .c9 { background: linear-gradient(135deg, #f4511e, #bf360c); }
+  .c10 { background: linear-gradient(135deg, #3949ab, #1a237e); }
+  .c11 { background: linear-gradient(135deg, #00acc1, #006064); }
+  .c12 { background: linear-gradient(135deg, #7cb342, #33691e); }
+
+  .review-btn {
+    background: linear-gradient(135deg, #ffd700, #ff8f00);
+    color: #1a1a1a;
+    margin-top: 10px;
+    font-weight: 900;
+    font-size: 1.15rem;
+    justify-content: center;
+    gap: 10px;
+    border: 2px solid #fff3b0;
+  }
+
+  /* ===== FLASHCARD VIEW ===== */
+  .view { display: none; width: 100%; max-width: 620px; }
+  .view.active { display: block; animation: fadeUp 0.4s ease; }
+  .menu.hidden { display: none; }
+
+  .back-top {
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid #ffd700;
+    color: #ffd700;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .back-top:hover { background: rgba(255,215,0,0.22); transform: translateX(-3px); }
+
+  .progress-info {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #7fffd4;
+    margin-bottom: 12px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+    display: inline-block;
+    width: auto;
+  }
+  .progress-wrap { text-align: center; margin-bottom: 12px; }
+
+  /* کارت */
+  .card-scene {
+    perspective: 1400px;
+    width: 100%;
+    height: 400px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .card.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 22px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+    overflow-y: auto;
+  }
+
+  .card-front {
+    background: linear-gradient(160deg, #1e3c72, #2a5298);
+    border: 3px solid #ffd700;
+  }
+
+  .card-back {
+    background: linear-gradient(160deg, #14532d, #1b5e20);
+    border: 3px solid #7fffd4;
+    transform: rotateY(180deg);
+  }
+
+  .card-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .card-front .card-label { background: #ffd700; color: #1e3c72; }
+  .card-back .card-label { background: #7fffd4; color: #14532d; }
+
+  .card-text {
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 2;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    max-height: 100%;
+  }
+
+  .card-back .card-text { font-weight: 500; font-size: 1.08rem; line-height: 1.95; }
+
+  .tap-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffd700;
+    background: rgba(0,0,0,0.35);
+    padding: 6px 16px;
+    border-radius: 20px;
+    animation: pulse 1.6s infinite;
+    white-space: nowrap;
+  }
+
+  .card-back .tap-hint { color: #7fffd4; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* ناوبری */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 14px 10px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+
+  .nav-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .prev-btn { background: linear-gradient(135deg, #546e7a, #37474f); }
+  .next-btn { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+  .flip-btn { background: linear-gradient(135deg, #f9a825, #ef6c00); color: #1a1a1a; }
+
+  @media (max-width: 480px) {
+    .main-title { font-size: 1.2rem; }
+    .card-scene { height: 440px; }
+    .card-text { font-size: 1.05rem; }
+    .card-back .card-text { font-size: 0.98rem; }
+    .menu-btn { font-size: 1rem; padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <img class="logo" src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو">
+  <div class="main-title">چالش کارت دین و زندگی پایه دهم مشترک</div>
+  <div class="sub-title">درس اول: هدف زندگی</div>
+  <div class="teacher">تهیه و تنظیم کننده: زهره دلفان استان لرستان</div>
+</div>
+
+<!-- ===== MENU ===== -->
+<div class="menu" id="menu"></div>
+
+<!-- ===== FLASHCARD VIEW ===== -->
+<div class="view" id="view">
+  <button class="back-top" id="backTop">⟵ بازگشت به منو</button>
+  <div class="progress-wrap">
+    <span class="progress-info" id="progressInfo"></span>
+  </div>
+  <div class="card-scene">
+    <div class="card" id="card">
+      <div class="card-face card-front">
+        <div class="card-label">سؤال</div>
+        <div class="card-text" id="questionText"></div>
+        <div class="tap-hint">برای دیدن پاسخ ضربه بزنید</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">پاسخ</div>
+        <div class="card-text" id="answerText"></div>
+        <div class="tap-hint">برای دیدن سؤال ضربه بزنید</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn prev-btn" id="prevBtn">◀ قبلی</button>
+    <button class="nav-btn flip-btn" id="flipBtn">🔄 چرخش کارت</button>
+    <button class="nav-btn next-btn" id="nextBtn">بعدی ▶</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   داده‌های فلش‌کارت‌ها (تمام سوالات فایل، بدون حذف و ادغام)
+   ============================================================ */
+const sections = [
+  {
+    title: "الف) تدبر در آیات قرآن و حدیث",
+    color: "c1",
+    cards: [
+      {
+        q: "مفهوم آیه «وَ مَا خَلَقْنَا السَّمَاوَاتِ وَ الْأَرْضَ وَ مَا بَيْنَهُمَا لَاعِبِينَ، مَا خَلَقْنَاهُمَا إِلَّا بِالْحَقِّ» (و ما آسمان‌ها و زمین و آنچه بین آنهاست را به بازیچه نیافریدیم، آنها را جز به حق خلق نکردیم) را بیان کنید؟",
+        a: "هدفمندی جهان."
+      },
+      {
+        q: "پیام حدیث امام علی (ع): «ای مردم... هیچ کس بیهوده آفریده نشده است...» چیست؟",
+        a: "هدفمندی جهان."
+      },
+      {
+        q: "آیه شریفه «مَنْ كَانَ يُرِيدُ ثَوَابَ الدُّنْيَا فَعِندَ اللَّهِ ثَوَابُ الدُّنْيَا وَ الْآخِرَةِ» (هرکس نعمت و پاداش دنیا را بخواهد، نعمت و پاداش دنیا و آخرت نزد خداست) چه مفهومی در بر دارد؟",
+        a: "انتخاب خدا برترین و جامع‌ترین هدف است."
+      }
+    ]
+  },
+  {
+    title: "ب) درستی یا نادرستی گزاره‌ها",
+    color: "c2",
+    cards: [
+      {
+        q: "گزاره: اگر هدف‌های دنیوی اصل قرار گیرند، مانع رسیدن ما به هدف‌های اخروی می‌شوند. (ص / غ)",
+        a: "ص (درست)."
+      },
+      {
+        q: "گزاره: نزدیکی و تقرب به خداوند، نزدیکی مکانی و ظاهری است. (ص / غ)",
+        a: "غ (نادرست)."
+      },
+      {
+        q: "گزاره: هدف‌های فرعی برای زندگی انسان ضروری است. (ص / غ)",
+        a: "ص (درست)."
+      },
+      {
+        q: "گزاره: حیوانات و گیاهان استعدادهای نامحدودی دارند. (ص / غ)",
+        a: "غ (نادرست)."
+      }
+    ]
+  },
+  {
+    title: "ب) گزینه صحیح را انتخاب کنید",
+    color: "c3",
+    cards: [
+      {
+        q: "به ترتیب، گیاهان و حیوانات به چه صورت به سوی هدف خود حرکت می‌کنند؟\nالف) غریزی - طبیعی\nب) طبیعی - غریزی\nج) طبیعی - غربی\nد) غربی - طبیعی",
+        a: "گزینه ب) طبیعی - غریزی. (گیاهان به صورت طبیعی و حیوانات به صورت غریزی حرکت می‌کنند.)"
+      },
+      {
+        q: "هدف‌های پایان‌ناپذیر همان هدف‌های ....... هستند و هدف‌های پایان‌پذیر همان هدف‌های ....... هستند.\nالف) اخروی - دنیوی\nب) دنیوی - اخروی",
+        a: "گزینه الف) اخروی - دنیوی."
+      },
+      {
+        q: "تبدیل شدن نهال کوچک خرما به نخلی تنومند به کدام‌یک از تفاوت‌های هدف میان انسان و سایر موجودات اشاره دارد؟\nالف) انسان برخلاف حیوانات و گیاهان، مجموعه‌ای فراوان از استعدادهای مادی و معنوی است\nب) انسان دارای روحیه بی‌نهایت‌طلب است و عطش او در دستیابی به خواسته‌هایش افزون می‌گردد\nج) انسان خود باید هدف از خلقت خود را بشناسد و آن را انتخاب کند و به سوی آن گام بردارد\nد) انسان به دنبال انتخاب هدف‌هایی است که از طریق آن، تنوع‌طلبی خویش را به کمال رساند",
+        a: "گزینه ج) انسان خود باید هدف از خلقت خود را بشناسد و آن را انتخاب کند و به سوی آن گام بردارد. (صحیح)"
+      },
+      {
+        q: "تفاوت میان هدف انسان و سایر موجودات به چه چیزی بازمی‌گردد؟\nالف) نوع هدایت و راهنمایی الهی\nب) نوع نگاه و اندیشه انسان\nج) ویژگی‌های خاص انسان\nد) توانایی‌های مختلف انسان",
+        a: "گزینه ج) ویژگی‌های خاص انسان. (صحیح)"
+      },
+      {
+        q: "چه زمانی هدف‌های دنیوی مانع رسیدن به هدف‌های اخروی می‌شوند؟\nالف) آنگاه که ضروری دانسته شوند\nب) اگر اصل قرار بگیرند\nج) موجب بهره‌مندی انسان از نعمت‌های مادی بشوند\nد) اگر پایان‌پذیر باشند",
+        a: "گزینه ب) اگر اصل قرار بگیرند. (صحیح)"
+      },
+      {
+        q: "بیت زیر در پی بیان کدام مفهوم است؟\n«ای باغ تویی خوش‌تر، با گلشن و گل در تو ***** یا آن که برآرد گل، صد نرگس تر سازد؟»\nالف) هدف‌های بزرگ، همت بزرگ و اراده محکم می‌طلبد\nب) انسان‌های هوشمند با بهره‌گیری از عقل خود، هدفی را انتخاب می‌کنند که کامل‌تر باشد\nج) نزدیکی به خداوند یک نزدیکی حقیقی است\nد) انسان به دنبال اهداف متنوعی است که بتواند استعدادهای او را شکوفا سازد",
+        a: "گزینه ب) انسان‌های هوشمند با بهره‌گیری از عقل خود، هدفی را انتخاب می‌کنند که کامل‌تر باشد. (صحیح)"
+      }
+    ]
+  },
+  {
+    title: "ت) درک مطلب",
+    color: "c4",
+    cards: [
+      {
+        q: "متن: در زندگی روزمره می‌بینیم که انسان‌ها با داشتن استعدادهای مادی و معنوی گوناگون، مسیرهای متفاوتی را آگاهانه انتخاب می‌کنند. برای مثال، دو دانش‌آموز ممکن است در یک مدرسه درس بخوانند، اما یکی با تلاش و برنامه‌ریزی به دنبال علم و خدمت به جامعه باشد و دیگری بیشتر وقت خود را صرف سرگرمی‌های بی‌هدف کند.\nسؤال: چرا دو دانش‌آموز با وجود شرایط مشابه ممکن است در زندگی هدف‌های مختلفی انتخاب کنند؟",
+        a: "تفاوت در نگرش‌ها، اندیشه‌ها، بینش‌ها، استعدادها و انتخاب‌های گوناگون انسان‌ها باعث تفاوت در اهداف و مسیر زندگی آن‌ها می‌شود."
+      },
+      {
+        q: "دو مورد از تفاوت‌هایی که به ویژگی‌های خاص انسان و تمایز او از سایر موجودات بازمی‌گردد در متن بیابید؟",
+        a: "۱- انسان با اختیار، آگاهانه هدف خویش را شناسایی و انتخاب می‌کند اما گیاهان به صورت طبیعی و حیوانات به صورت غریزی به سوی هدف خود حرکت می‌کنند.\n۲- انسان استعدادهای مادی و معنوی گوناگونی دارد اما گیاهان و حیوانات استعدادهای محدودی دارند."
+      }
+    ]
+  },
+  {
+    title: "ج) ارتباط مفاهیم را کشف کنید",
+    color: "c5",
+    cards: [
+      {
+        q: "ارتباط مفهوم «خدای حکیم» با کدام گزینه است؟\n(گزینه‌ها: الف- پایان‌ناپذیر و همیشگی / ب- هدفمندی خلقت / ج- نگاه و اندیشه / د- انتخاب هدف جامع‌تر)",
+        a: "ب- هدفمندی خلقت."
+      },
+      {
+        q: "ارتباط مفهوم «اختلاف در هدف‌ها» با کدام گزینه است؟\n(گزینه‌ها: الف- پایان‌ناپذیر و همیشگی / ب- هدفمندی خلقت / ج- نگاه و اندیشه / د- انتخاب هدف جامع‌تر)",
+        a: "ج- نگاه و اندیشه."
+      },
+      {
+        q: "ارتباط مفهوم «هدف‌های اصلی» با کدام گزینه است؟\n(گزینه‌ها: الف- پایان‌ناپذیر و همیشگی / ب- هدفمندی خلقت / ج- نگاه و اندیشه / د- انتخاب هدف جامع‌تر)",
+        a: "الف- پایان‌ناپذیر و همیشگی."
+      },
+      {
+        q: "ارتباط مفهوم «انسان زیرک» با کدام گزینه است؟\n(گزینه‌ها: الف- پایان‌ناپذیر و همیشگی / ب- هدفمندی خلقت / ج- نگاه و اندیشه / د- انتخاب هدف جامع‌تر)",
+        a: "د- انتخاب هدف جامع‌تر."
+      }
+    ]
+  },
+  {
+    title: "ج) پاسخ کوتاه به سوالات",
+    color: "c6",
+    cards: [
+      {
+        q: "چرا خلقت همه موجودات جهان هدفمند است؟",
+        a: "زیرا خالق حکیم و قدرتمند این جهان منزه از بیهوده‌کاری است و براساس حق عمل می‌کند نه باطل."
+      },
+      {
+        q: "حق بودن آفرینش آسمان‌ها و زمین به چه معناست؟",
+        a: "به معنای هدفدار بودن خلقت آنهاست."
+      },
+      {
+        q: "علت وجود تفاوت میان هدف انسان و موجودات دیگر چیست؟",
+        a: "به علت وجود ویژگی‌های خاص انسان و تمایز او از سایر موجودات است."
+      },
+      {
+        q: "منشاء اختلاف هدف‌ها در انسان چیست؟",
+        a: "نوع نگاه و اندیشه انسان."
+      },
+      {
+        q: "برنامه‌ریزی انسان در انتخاب اهداف باید چگونه باشد؟",
+        a: "باید در برگیرنده اهداف اخروی و اهداف دنیوی باشد، به گونه‌ای که اهداف اخروی اصل قرار گیرند و هدف‌های دنیوی فرعی و تابع آنها باشند."
+      },
+      {
+        q: "انسان‌های زیرک به دنبال چه هدف‌هایی می‌روند؟",
+        a: "به سراغ هدف‌های کامل‌تر و جامع‌تر می‌روند که هدف‌های بیشتری را در درون خود جای می‌دهند تا به قول معروف «با یک تیر چند نشان بزنند»."
+      },
+      {
+        q: "در میان هدف‌های اصلی، برترین و کامل‌ترین مقصد نهایی انسان چیست؟",
+        a: "نزدیکی و تقرب به خداوند."
+      },
+      {
+        q: "ثمره نزدیکی به خداوند چیست؟",
+        a: "۱- سیراب شدن روح پایان‌ناپذیر و نهایت‌طلب انسان\n۲- شکوفا شدن استعدادهای متنوع مادی و معنوی انسان."
+      },
+      {
+        q: "نتیجه غفلت از فرمان خدا و صرفاً توجه به نعمت‌های دنیا چیست؟",
+        a: "از دست دادن خوبی‌ها و زیبایی‌های ابدی و گرفتار شدن به رنج‌های بی‌پایان."
+      },
+      {
+        q: "منظور از نزدیکی به خداوند چیست؟",
+        a: "نزدیکی به خداوند، نزدیکی مکانی و ظاهری نیست بلکه یک نزدیکی حقیقی است."
+      },
+      {
+        q: "معیار انتخاب هدف‌ها را چه کسی برای انسان مشخص کرده است؟",
+        a: "خدای رحیم که از همه به ما مهربان‌تر و از خود ما به نیازهای ما آگاه‌تر است، ما را هدایت کرده و معیار انتخاب هدف‌ها را مشخص فرموده و آثار و نتایج آن را نیز یادآور شده است."
+      },
+      {
+        q: "علت گام نهادن انسان به دنیا چیست؟",
+        a: "گام نهادن انسان در این دنیا، فرصتی است که برای رسیدن به هدف خلقت به او داده شده است."
+      }
+    ]
+  },
+  {
+    title: "ه) پاسخ تشریحی به سوالات",
+    color: "c7",
+    cards: [
+      {
+        q: "برخی از تفاوت‌های موجود میان انسان و دیگر موجودات را بیان کنید.",
+        a: "۱- انسان خود باید هدف از خلقت خود را بشناسد و آن را انتخاب کند ولی گیاهان به صورت طبیعی و حیوانات به صورت غریزی به سوی هدف خود حرکت می‌کنند.\n۲- گیاهان و حیوانات استعدادهای محدودی دارند، اما انسان دارای استعدادهای مادی و معنوی بسیاری است.\n۳- انسان دارای روحیه بی‌نهایت‌طلب است که به دنبال چیزی است که هرگز پایان نپذیرد و تمام نشود، ولی حیوانات و گیاهان هدف‌های کوچک و کوتاهی دارند و هنگامی که به حدی از رشد و کمال می‌رسند، متوقف می‌شوند و راهشان پایان می‌یابد."
+      },
+      {
+        q: "منظور از هدف‌های اصلی و هدف‌های فرعی چیست؟ توضیح دهید.",
+        a: "هدف‌های اصلی: همان هدف‌های پایان‌ناپذیر، همیشگی و اخروی هستند که پاسخگوی استعدادهای مادی و معنوی انسان هستند و اصل قرار گرفتن آنها مانع بهره‌مندی انسان از نعمت‌های دنیایی نمی‌شود.\nاما هدف‌های فرعی: هدف‌های پایان‌پذیر، محدود و دنیوی هستند که پاسخگوی برخی از استعدادهای مادی انسان‌ها هستند و اصل قرار دادن آنها مانع رسیدن به هدف‌های اخروی می‌شود."
+      },
+      {
+        q: "در انتخاب اهداف فرعی و اصلی باید به چه نکاتی توجه نماییم؟",
+        a: "هر دو خوبند و برای زندگی ضروری هستند. مهم این است که هدف فرعی را به جای هدف اصلی قرار ندهیم که در این صورت مانع ما در رسیدن به اهداف اصلی می‌شود که برای آن خلق شده‌ایم."
+      },
+      {
+        q: "با توجه به وجود اختلاف در هدف‌ها، برای انتخاب درست چه باید کرد؟",
+        a: "نیازمند معیار و ملاک دقیقی هستیم که اشتباه را از بین ببرد یا به حداقل برساند و عمر و فرصتی را که فقط یک بار به ما داده می‌شود، پرثمر کند و رضایت واقعی و همیشگی را به دنبال داشته باشد."
+      },
+      {
+        q: "افراد زیرک با انتخاب خدا از چه ثمراتی بهره‌مند می‌شوند؟",
+        a: "در عین حال که جان و دل به خدا سپرده‌اند و او را می‌طلبند، از نعمت‌های مادی خداوند و خوبی‌های دنیا، آنطور که خدا اجازه داده بهره می‌برند و دیگران را هم بهره‌مند می‌سازند. در نتیجه هم دنیای سرافراز و عزتمندی دارند و هم آخرت شادی‌بخشی در انتظار آنان است."
+      },
+      {
+        q: "بیان کنید انسان‌ها در زندگی در جستجوی چه منبعی هستند؟",
+        a: "همگی در جستجوی منبع اصلی خوبی‌ها و زیبایی‌ها هستند و تا رسیدن به آنها آرام و قرار ندارند. این منبع و این سرچشمه، خود خداوند است که خالق همه کمالات و زیبایی‌هاست، هر کمال و خوبی از او سرچشمه می‌گیرد و در جهان گسترده می‌شود. پس مقصود و هدف نهایی ما خداست."
+      }
+    ]
+  },
+  {
+    title: "ی) پاسخ اندیشه و تحقیق",
+    color: "c8",
+    cards: [
+      {
+        q: "مصرع «چون که صد آمد نود هم پیش ماست» چه ارتباطی با هدف زندگی دارد؟",
+        a: "این مصرع را به صورت یک ضرب‌المثل برای حقیقتی استفاده می‌کنند که در دل خود چند حقیقت را باهم داشته باشد و در بردارنده مجموعه آنها باشد. برخی هدف‌ها در زندگی انسان این گونه‌اند یعنی رسیدن به آنها برابر با رسیدن به اهداف زیرمجموعه نیز است. هرچقدر این هدف‌ها کامل‌تر و جامع‌تر باشند، هدف‌های بیشتری را در درون خود جای می‌دهند."
+      },
+      {
+        q: "دلیل بیاورید: الف) انتخاب خداوند به عنوان هدف اصلی زندگی، نشانه زیرکی مومنان است؟",
+        a: "زیرکی افراد مومن به این دلیل است که با انتخاب خدا و نزدیکی به او به عنوان هدف اصلی زندگی، هم دنیا را به دست می‌آورند و هم آخرت، چرا که در آیه ۱۳۴ سوره نساء به این مطلب اشاره شد که هرکس که پاداش و نعمت دنیا و آخرت را می‌خواهد، باید به خدا روی بیاورد. زیرا پاداش دنیا و آخرت نزد خداست."
+      },
+      {
+        q: "دلیل بیاورید: ب) کسی که هدف اصلی زندگی خود را فقط ثروتمند شدن قرار دهد زیان‌دیده خواهد بود؟",
+        a: "خسارت چنین فردی این است که با انتخاب چنین هدفی، خود را از رشد در سایر استعدادها محروم نگه می‌دارد و می‌تواند تنها به برخی از نعمت‌های دنیوی برسد اما در آخرت هیچ توشه و بهره‌ای ندارد."
+      },
+      {
+        q: "شخصی می‌گوید: «لازمه تقرب به خدا این است که کارهایی مانند کسب مال و ثروت کنار گذاشته شود» با او موافقید یا خیر؟ چرا؟",
+        a: "این سخن اشتباه است. انتخاب خدا به عنوان هدف اصلی به معنای بی‌توجهی به دنیا نیست بلکه فقط به این معناست که جای هدف اصلی و فرعی عوض نشود و جذابیت دنیا او را از خدا و معنویات دور و غافل نکند. انسان باید در تجارت و کسب و کار نیز خدا را در نظر بگیرد و ثروت‌اندوزی حرام نکند و از همین ثروت نیز با انفاق و صدقه و... به نیازمندان برای کسب رضای خدا استفاده کند."
+      },
+      {
+        q: "به نظر شما این حکایت با کدام یک از بخش‌های درس مرتبط است؟ چرا؟",
+        a: "این حکایت می‌خواهد توجه انسان را به اهمیت داشتن هدف زندگی معطوف کند. اینکه انسان بداند برای چه خلق شده و بایستی به سوی کدام مقصد حرکت کند. از این رو این حکایت با بحث هدفمندی مرتبط است."
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   منطق برنامه
+   ============================================================ */
+const menuEl = document.getElementById('menu');
+const viewEl = document.getElementById('view');
+const backTop = document.getElementById('backTop');
+const cardEl = document.getElementById('card');
+const questionText = document.getElementById('questionText');
+const answerText = document.getElementById('answerText');
+const progressInfo = document.getElementById('progressInfo');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const flipBtn = document.getElementById('flipBtn');
+
+let currentCards = [];
+let currentIndex = 0;
+
+/* --- صدای ساده با Web Audio API --- */
+let audioCtx = null;
+function playTone(freq = 600, duration = 0.08, type = 'sine') {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) { /* بی‌صدا */ }
+}
+
+/* --- ساخت منو --- */
+function buildMenu() {
+  menuEl.innerHTML = '';
+  sections.forEach((sec, i) => {
+    const btn = document.createElement('button');
+    btn.className = `menu-btn ${sec.color}`;
+    btn.innerHTML = `
+      <span>${sec.title}</span>
+      <span class="count">${sec.cards.length} کارت <span class="arrow">◀</span></span>
+    `;
+    btn.addEventListener('click', () => {
+      playTone(520, 0.09);
+      openSection(i);
+    });
+    menuEl.appendChild(btn);
+  });
+
+  /* دکمه مرور تمام سوالات */
+  const allCards = sections.flatMap(s => s.cards);
+  const review = document.createElement('button');
+  review.className = 'menu-btn review-btn';
+  review.innerHTML = `<span>📚 مرور تمام سوالات</span><span class="count">${allCards.length} کارت</span>`;
+  review.addEventListener('click', () => {
+    playTone(660, 0.12);
+    currentCards = allCards;
+    currentIndex = 0;
+    showCard();
+    menuEl.classList.add('hidden');
+    viewEl.classList.add('active');
+  });
+  menuEl.appendChild(review);
+}
+
+/* --- باز کردن بخش --- */
+function openSection(idx) {
+  currentCards = sections[idx].cards;
+  currentIndex = 0;
+  showCard();
+  menuEl.classList.add('hidden');
+  viewEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* --- نمایش کارت --- */
+function showCard() {
+  cardEl.classList.remove('flipped');
+  const c = currentCards[currentIndex];
+  questionText.textContent = c.q;
+  answerText.textContent = c.a;
+  progressInfo.textContent = `کارت ${currentIndex + 1} از ${currentCards.length}`;
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.disabled = currentIndex === currentCards.length - 1;
+}
+
+/* --- چرخش --- */
+function flipCard() {
+  cardEl.classList.toggle('flipped');
+  playTone(cardEl.classList.contains('flipped') ? 480 : 620, 0.08);
+}
+
+cardEl.addEventListener('click', flipCard);
+flipBtn.addEventListener('click', (e) => { e.stopPropagation(); flipCard(); });
+
+/* --- قبلی / بعدی --- */
+prevBtn.addEventListener('click', () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    playTone(380, 0.07);
+    showCard();
+  }
+});
+
+nextBtn.addEventListener('click', () => {
+  if (currentIndex < currentCards.length - 1) {
+    currentIndex++;
+    playTone(700, 0.07);
+    showCard();
+  }
+});
+
+/* --- بازگشت به منو --- */
+backTop.addEventListener('click', () => {
+  playTone(440, 0.1);
+  viewEl.classList.remove('active');
+  menuEl.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* --- راه‌اندازی --- */
+buildMenu();
+</script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک - درس پنجم</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(135deg, #0b1a2a 0%, #123 40%, #1a0f2e 100%);
+    min-height: 100vh;
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    background: rgba(0,0,0,0.35);
+    padding: 15px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 2px solid #ffd700;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+  }
+  .header img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    border: 3px solid #ffd700;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .header h1 {
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: 0 0 18px rgba(255,215,0,.5);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .header h2 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+  .header h3 {
+    font-size: 1.15rem;
+    color: #7fe7e0;
+    margin-bottom: 0;
+  }
+
+  /* ===== MENU ===== */
+  .menu {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .menu-btn {
+    padding: 16px 20px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    text-align: right;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45);
+    transition: transform .15s, box-shadow .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 24px rgba(0,0,0,.6); }
+  .menu-btn:active { transform: scale(.98); }
+  .menu-btn::after {
+    content: '◀';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .7;
+    font-size: 1rem;
+  }
+  .g1 { background: linear-gradient(135deg,#f7971e,#ffd200); color:#1a1a1a; }
+  .g2 { background: linear-gradient(135deg,#11998e,#38ef7d); }
+  .g3 { background: linear-gradient(135deg,#667eea,#764ba2); }
+  .g4 { background: linear-gradient(135deg,#fc5c7d,#6a82fb); }
+  .g5 { background: linear-gradient(135deg,#f857a6,#ff5858); }
+  .g6 { background: linear-gradient(135deg,#00c6ff,#0072ff); }
+  .g7 { background: linear-gradient(135deg,#f2994a,#f2c94c); color:#1a1a1a; }
+  .g-all { background: linear-gradient(135deg,#d4af37,#b8860b,#ffd700); color:#1a1a1a; font-size:1.3rem; }
+
+  /* ===== FLASHCARD AREA ===== */
+  .flash-area {
+    width: 100%;
+    max-width: 720px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+  .top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .back-btn {
+    background: linear-gradient(135deg,#d4af37,#8b6914);
+    border: none;
+    color: #1a1a1a;
+    font-family: 'Vazirmatn', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.4);
+    transition: transform .15s;
+  }
+  .back-btn:hover { transform: scale(1.05); }
+  .counter {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffd700;
+    background: rgba(255,255,255,.08);
+    padding: 8px 18px;
+    border-radius: 12px;
+  }
+
+  /* 3D Card */
+  .card-container {
+    width: 100%;
+    perspective: 1400px;
+    margin-bottom: 20px;
+  }
+  .card {
+    position: relative;
+    width: 100%;
+    min-height: 340px;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.4,.2,.2,1);
+    cursor: pointer;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    width: 100%;
+    min-height: 340px;
+    backface-visibility: hidden;
+    border-radius: 22px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,.55);
+  }
+  .card-front {
+    background: linear-gradient(145deg, #fdfbfb, #ebedee);
+    color: #1a1a2e;
+    border: 3px solid #d4af37;
+  }
+  .card-back {
+    background: linear-gradient(145deg, #0f2027, #203a43, #2c5364);
+    color: #f0f8ff;
+    border: 3px solid #00e5ff;
+    transform: rotateY(180deg);
+  }
+  .card-front .question-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 2;
+    color: #1a1a2e;
+    white-space: pre-line;
+  }
+  .card-back .answer-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 2.1;
+    color: #e8f6ff;
+    white-space: pre-line;
+  }
+  .hint {
+    margin-top: 22px;
+    font-size: .95rem;
+    color: #b8860b;
+    background: rgba(212,175,55,.12);
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px dashed #d4af37;
+    font-weight: 600;
+  }
+  .answer-label {
+    font-size: 1rem;
+    color: #00e5ff;
+    margin-bottom: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* Nav buttons */
+  .nav-buttons {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, opacity .2s;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  .nav-btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.4rem; }
+    .header h2 { font-size: 1.1rem; }
+    .header h3 { font-size: 0.95rem; }
+    .card-front .question-text { font-size: 1.1rem; }
+    .card-back .answer-text { font-size: 1.0rem; }
+    .card, .card-face { min-height: 300px; }
+    .card-face { padding: 22px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <img src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو">
+  <h1>چالش کارت دین و زندگی پایه دهم مشترک</h1>
+  <h2>درس پنجم: منزلگاه بعد</h2>
+  <h3>تهیه و تنظیم کننده: زهره دلفان استان لرستان</h3>
+</div>
+
+<!-- ================= MENU ================= -->
+<div class="menu" id="menu">
+  <button class="menu-btn g1" onclick="startSection('s1')">۱. تدبر در آیات قرآن و حدیث (۵ سوال)</button>
+  <button class="menu-btn g2" onclick="startSection('s2')">۲. درستی یا نادرستی گزاره‌ها (۵ سوال)</button>
+  <button class="menu-btn g3" onclick="startSection('s3')">۳. گزینه صحیح را انتخاب کنید (۴ سوال)</button>
+  <button class="menu-btn g4" onclick="startSection('s4')">۴. اصطلاحات را تعریف کنید (۴ سوال)</button>
+  <button class="menu-btn g5" onclick="startSection('s5')">۵. ارتباط مفاهیم را کشف کنید (۴ سوال)</button>
+  <button class="menu-btn g6" onclick="startSection('s6')">۶. پاسخ کوتاه بدهید (۹ سوال)</button>
+  <button class="menu-btn g7" onclick="startSection('s7')">۷. پاسخ تشریحی بدهید (۶ سوال)</button>
+  <button class="menu-btn g-all" onclick="startSection('all')">🔁 مرور تمام سوالات (۳۷ سوال)</button>
+</div>
+
+<!-- ================= FLASHCARD AREA ================= -->
+<div class="flash-area" id="flashArea">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goMenu()">🏠 بازگشت به منو</button>
+    <div class="counter" id="counter">۱ / ۱</div>
+  </div>
+
+  <div class="card-container">
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="card-face card-front">
+        <div class="question-text" id="questionText"></div>
+        <div class="hint">👆 برای دیدن پاسخ ضربه بزنید</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="answer-label">✅ پاسخ</div>
+        <div class="answer-text" id="answerText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn" id="prevBtn" onclick="prevCard()">⬅ سؤال قبلی</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextCard()">سؤال بعدی ➡</button>
+  </div>
+</div>
+
+<script>
+/* ================= AUDIO ================= */
+let audioCtx = null;
+function playTone(freq, dur, type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+function clickSound() { playTone(600, 0.08, 'triangle'); }
+function flipSound() { playTone(900, 0.12, 'sine'); setTimeout(()=>playTone(1200,0.1,'sine'),60); }
+function navSound() { playTone(450, 0.08, 'square'); }
+
+/* ================= DATA ================= */
+const sections = {
+  s1: {
+    title: "تدبر در آیات قرآن و حدیث",
+    cards: [
+      { q: "آیه «یُنَبَّؤُالانسانُ یومئذٍ ما قَدَّمَ وَ اَخَّر» (در روز قیامت به انسان خبر داده می‌شود به آنچه پیش از مرگ فرستاده و آنچه پس از مرگ فرستاده است) به کدام ویژگی عالم برزخ اشاره دارد؟", a: "وجود ارتباط میان عالم برزخ و دنیا" },
+      { q: "از گفتگوی فرشتگان با انسان در سوره نساء چه نتیجه‌ای درباره عالم برزخ می‌گیریم؟", a: "وجود شعور و آگاهی در عالم برزخ" },
+      { q: "سخن گفتن پیامبر(ص) با کشته شدگان جنگ بدر به کدام ویژگی عالم برزخ دلالت دارد؟", a: "وجود شعور و آگاهی در عالم برزخ" },
+      { q: "سخن رسول خدا(ص): «هرکس سنت و روش نیکی را در جامعه جاری سازد، تا وقتی که در دنیا مردمی به سنت عمل می‌کنند، ثواب آن اعمال را به حساب این شخص هم می‌گذارند.» به کدام دسته اعمال اشاره دارد؟", a: "آثار ماتأخر" },
+      { q: "طبق فرمایش امام کاظم(ع) مومن پس از مرگ، بر چه اساس با خانواده خود دیدار می‌کند؟", a: "بر حسب مقدار فضیلت‌هایش، هر روز یا هر دو روز یا هر سه روز و کمترین آنان هر جمعه" }
+    ]
+  },
+  s2: {
+    title: "درستی یا نادرستی گزاره‌ها",
+    cards: [
+      { q: "مومن پس از مرگ، در طول هفته براساس مراتب دانش خود به دیدار خانواده‌اش می‌رود. (ص/غ)", a: "غ (نادرست) – براساس مقدار فضیلت‌هایش، هر روز یا هر دو روز یا هر سه روز و کمترین آنان هر جمعه" },
+      { q: "با مرگ انسان، ارتباط او با دنیا به طور کامل قطع نمی‌شود. (ص/غ)", a: "ص (درست)" },
+      { q: "عامل شعور و آگاهی انسان در دنیا جسم اوست. (ص/غ)", a: "غ (نادرست) – عامل شعور و آگاهی روح انسان است" },
+      { q: "همه اعمال انسان، فقط تا زمان مرگ او اثر دارند و پس از او پرونده اعمالشان بسته می‌شود. (ص/غ)", a: "غ (نادرست) – پرونده بسیاری از اعمال حتی بعد از مرگ نیز باز می‌ماند (آثار ماتأخر)" },
+      { q: "کارهای خیر بازماندگان در سرنوشت درگذشتگان تأثیر می‌گذارد. (ص/غ)", a: "ص (درست)" }
+    ]
+  },
+  s3: {
+    title: "گزینه صحیح را انتخاب کنید",
+    cards: [
+      { q: "«بسته نشدن پرونده اعمال» به کدام ویژگی عالم برزخ اشاره دارد؟\nالف) وجود حیات\nب) وجود شعور و آگاهی\nج) وجود ارتباط میان عالم برزخ و دنیا\nد) وجود فاصله و حائل میان دو چیز", a: "ج) وجود ارتباط میان عالم برزخ و دنیا" },
+      { q: "ایجاد رسوم غلط، روزه گرفتن، انفاق برای درگذشتگان و اقامه نماز به ترتیب نمونه‌هایی از کدام دسته آثار اعمال هستند؟\nالف) ماتأخر-ماتقدم-ماتقدم-ماتأخر\nب) ماتقدم-ماتأخر-ماتأخر-ماتقدم\nج) ماتأخر-ماتقدم-ماتأخر-ماتقدم\nد) ماتقدم-ماتقدم-ماتأخر-ماتأخر", a: "ج) ماتأخر-ماتقدم-ماتأخر-ماتقدم" },
+      { q: "طبق فرموده رسول اکرم(ص)، ثواب و گناه ترویج‌دهنده سنت نیک یا سنت زشت برای انسان‌ها به چه صورت محاسبه خواهد شد؟\nالف) ثواب یا گناه بین ترویج‌دهنده و انجام‌دهنده تقسیم می‌شود\nب) ثواب یا گناه ترویج‌دهنده کمتر از انجام‌دهنده است\nج) ثواب یا گناه ترویج‌دهنده بیشتر از انجام‌دهنده است\nد) بدون کم کردن ثواب یا گناه انجام‌دهنده، برای ترویج‌دهنده هم هست", a: "د) بدون کم کردن ثواب یا گناه انجام‌دهنده، برای ترویج‌دهنده هم هست" },
+      { q: "طبق فرمایش امام کاظم(ع) مومن بر حسب مقدار .... با خانواده‌اش دیدار می‌کند و کمترین آنان .......\nالف) فضایلش – هر جمعه\nب) ایمانش – هر ماه\nج) فضایلش – هر ماه\nد) ایمانش – هر جمعه", a: "الف) فضایلش – هر جمعه" }
+    ]
+  },
+  s4: {
+    title: "اصطلاحات را تعریف کنید",
+    cards: [
+      { q: "برزخ را تعریف کنید.", a: "برزخ در لغت به معنای فاصله و حائل میان دو چیز است. عالم برزخ میان زندگی دنیایی و حیات اخروی قرار گرفته و آدمیان، پس از مرگ وارد چنین حیاتی می‌شوند و تا قیامت در آن می‌مانند." },
+      { q: "توفی را تعریف کنید.", a: "پس از مرگ، گرچه فعالیت‌های حیاتی بدن متوقف می‌شود اما فرشتگان، حقیقت وجود انسان را که همان روح اوست، «توفی» می‌کنند، یعنی آن را به طور تمام و کمال دریافت می‌نمایند." },
+      { q: "آثار ماتقدم را تعریف کنید.", a: "دامنه برخی اعمال، محدود به دوران زندگی انسان است و با مرگ، پرونده این اعمال بسته می‌شود، که به آنها آثار ماتقدم می‌گویند. مثال: اعمالی مانند نماز و روزه." },
+      { q: "آثار ماتأخر را تعریف کنید.", a: "پرونده بسیاری از اعمال حتی بعد از مرگ ما نیز باز می‌ماند که آثار ماتأخر گفته می‌شود. مثال: هدیه کتاب به کتابخانه و ساختن بیمارستان، تولید و نشر مطالب نامناسب و غیراخلاقی، ایجاد انحرافات فکری و اخلاقی." }
+    ]
+  },
+  s5: {
+    title: "ارتباط مفاهیم را کشف کنید",
+    cards: [
+      { q: "تلقین میت به هنگام دفن با کدام مفهوم ارتباط دارد؟", a: "ج – وجود شعور و آگاهی" },
+      { q: "انجام خیرات و طلب آمرزش برای درگذشتگان با کدام مفهوم ارتباط دارد؟", a: "د – وجود ارتباط میان عالم برزخ و دنیا" },
+      { q: "تفاوت روح و بدن با کدام مفهوم ارتباط دارد؟", a: "الف – توفی" },
+      { q: "زیارت قبور درگذشتگان با کدام مفهوم ارتباط دارد؟", a: "ب – وجود حیات" }
+    ]
+  },
+  s6: {
+    title: "به سوالات پاسخ کوتاه بدهید",
+    cards: [
+      { q: "حیات آدمیان در برزخ چگونه است؟", a: "آدمیان پس از مرگ وارد برزخ می‌شوند و تا قیامت در آن می‌مانند و در صورتی که نیکوکار باشند، از لذت‌های آن برخوردار و اگر بدکار و شقی باشند، از رنج‌ها و دردهای آن متألم می‌گردند." },
+      { q: "ویژگی‌های عالم برزخ را نام ببرید؟", a: "۱- وجود حیات  ۲- وجود شعور و آگاهی  ۳- وجود ارتباط میان عالم برزخ و دنیا" },
+      { q: "نشانه‌های شعور و آگاهی انسان در عالم برزخ را نام ببرید؟", a: "الف) گفتگوی فرشتگان با انسان  ب) سخن گفتن پیامبر(ص) با کشته شدگان جنگ بدر" },
+      { q: "نشانه‌های تداوم ارتباط میان عالم برزخ و دنیا را نام ببرید؟", a: "۱- بسته نشدن پرونده اعمال  ۲- دریافت پاداش خیرات بازماندگان  ۳- ارتباط متوفی با خانواده" },
+      { q: "عامل شعور و آگاهی انسان در دنیا و برزخ چیست؟", a: "روح انسان" },
+      { q: "برزخ میان کدام دو مرحله از حیات انسان قرار دارد؟", a: "میان زندگی دنیایی و حیات آخرت" },
+      { q: "چرا با توقف فعالیت‌های حیاتی بدن، حیات انسان به طور کامل پایان نمی‌یابد؟", a: "زیرا حقیقت وجود انسان روح اوست و روح پس از مرگ به حیات خود ادامه می‌دهد." },
+      { q: "دو نمونه از اعمالی را نام ببرید که آثار آنها پس از مرگ باقی می‌ماند؟", a: "هدیه کتاب به کتابخانه – ایجاد انحرافات فکری و اخلاقی در دیگران" },
+      { q: "وجود حیات در عالم برزخ، مربوط به کدام بعد از وجود انسان است؟", a: "مربوط به حقیقت وجود انسان که همان روح اوست." }
+    ]
+  },
+  s7: {
+    title: "به سوالات پاسخ تشریحی بدهید",
+    cards: [
+      { q: "وجود حیات پس از مرگ به چه معناست؟", a: "پس از مرگ، گرچه فعالیت‌های حیاتی بدن متوقف می‌شود اما فرشتگان، حقیقت وجود انسان را که همان روح اوست، «توفی» می‌کنند، یعنی آن را به طور تمام و کمال دریافت می‌نمایند. بنابراین، گرچه بدن حیات خود را از دست می‌دهد اما روح، همچنان به حیات و فعالیتش ادامه می‌دهد." },
+      { q: "وجود شعور و آگاهی در عالم برزخ چگونه اثبات می‌شود؟", a: "با توجه به اینکه عامل شعور و آگاهی انسان در دنیا روح وی است و روح در برزخ، به حیات خود ادامه می‌دهد، یکی از ویژگی‌های برزخ، وجود شعور و آگاهی در آن خواهد بود." },
+      { q: "پیامبر اکرم(ص) در پاسخ اصحاب خود، مبنی بر وجود شعور و آگاهی مردگان چه فرمودند؟", a: "«قسم به کسی که جانم در دست اوست، ایشان اکنون به کلام شما شنواترند و فقط نمی‌توانند پاسخ دهند.»" },
+      { q: "آثار ماتأخر را با ذکر مثال توضیح دهید؟", a: "پرونده بسیاری از اعمال حتی بعد از مرگ ما نیز باز می‌ماند که آثار ماتأخر گفته می‌شود. مثال: اگر کسی کتابی را به کسی یا کتابخانه‌ای هدیه بدهد، یا مطالب مفیدی را به دیگران آموزش دهد، تا وقتی که آن کتاب توسط دیگران خوانده می‌شود و آموزش‌های وی به دیگران منتقل می‌شود یا از آن استفاده می‌شود، در پرونده عمل او پاداش می‌نویسند و بر حسنات او می‌افزایند، گرچه خود فرد از دنیا رفته باشد. در مقابل، راه و رسم نادرست، تولید و نشر مطالب نامناسب و غیراخلاقی در فضای مجازی و ایجاد انحرافات فکری و اخلاقی در دیگران، تا وقتی آثار این اعمال غلط در جامعه باقی است، گناه در دفتر اعمال وی ثبت می‌شود و موجب سنگین شدن پرونده گناهان فرد، حتی پس از مرگ می‌شود و روز به روز بر عذاب او افزوده می‌شود." },
+      { q: "آیا خیرات بازماندگان بر سرنوشت متوفی تأثیرگذار است؟ توضیح دهید.", a: "بله؛ اعمال خیری که بازماندگان برای درگذشتگان انجام می‌دهند مانند دادن صدقه، طلب مغفرت، دعای خیر و انفاق برای آنان، در عالم برزخ به آنها می‌رسد و در سرنوشت آنها تأثیر می‌گذارد." },
+      { q: "طبق فرمایش رسول اکرم(ص)، مرسوم کردن یک سنت زشت در جامعه چه عواقبی برای فرد و جامعه دارد؟", a: "تا وقتی که مردمی بدان عمل کنند، گناه آن را به حساب او نیز می‌گذارند، بدون اینکه از گناه عامل آن، کم کنند." }
+    ]
+  }
+};
+
+/* ================= STATE ================= */
+let currentCards = [];
+let currentIndex = 0;
+let currentSection = null;
+
+/* ================= FUNCTIONS ================= */
+function startSection(key) {
+  clickSound();
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('flashArea').style.display = 'flex';
+
+  if (key === 'all') {
+    currentCards = [];
+    Object.keys(sections).forEach(k => {
+      currentCards = currentCards.concat(sections[k].cards);
+    });
+  } else {
+    currentCards = sections[key].cards.slice();
+  }
+  currentIndex = 0;
+  currentSection = key;
+  renderCard();
+}
+
+function goMenu() {
+  clickSound();
+  document.getElementById('flashArea').style.display = 'none';
+  document.getElementById('menu').style.display = 'flex';
+}
+
+function renderCard() {
+  const card = document.getElementById('card');
+  card.classList.remove('flipped');
+  document.getElementById('questionText').textContent = currentCards[currentIndex].q;
+  document.getElementById('answerText').textContent = currentCards[currentIndex].a;
+  document.getElementById('counter').textContent = toPersian(currentIndex + 1) + ' / ' + toPersian(currentCards.length);
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  document.getElementById('nextBtn').disabled = currentIndex === currentCards.length - 1;
+}
+
+function flipCard() {
+  flipSound();
+  document.getElementById('card').classList.toggle('flipped');
+}
+
+function prevCard() {
+  if (currentIndex > 0) {
+    navSound();
+    currentIndex--;
+    renderCard();
+  }
+}
+
+function nextCard() {
+  if (currentIndex < currentCards.length - 1) {
+    navSound();
+    currentIndex++;
+    renderCard();
+  }
+}
+
+function toPersian(n) {
+  const digits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).replace(/\d/g, d => digits[d]);
+}
+
+/* keyboard nav */
+document.addEventListener('keydown', e => {
+  if (document.getElementById('flashArea').style.display === 'flex') {
+    if (e.key === 'ArrowLeft') nextCard();
+    if (e.key === 'ArrowRight') prevCard();
+    if (e.key === ' ') { e.preventDefault(); flipCard(); }
+    if (e.key === 'Escape') goMenu();
+  }
+});
+</script>
+</body>
+</html>
