@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک - درس نهم</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  /* پس‌زمینه متحرک با ذرات نورانی */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.9), rgba(255,215,0,0));
+    animation: floatParticle linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 15px;
+  }
+
+  /* هدر */
+  header {
+    text-align: center;
+    padding: 20px 10px 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,215,0,0.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    margin-bottom: 25px;
+  }
+
+  .logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    border: 3px solid #ffd700;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .main-title {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ffd700, #ff6b6b, #ffd700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(255,215,0,0.5);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .sub-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #e0e0ff;
+    margin-bottom: 6px;
+  }
+
+  .teacher {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffd700;
+    background: rgba(255,215,0,0.1);
+    display: inline-block;
+    padding: 6px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,215,0,0.4);
+    margin-top: 6px;
+  }
+
+  /* نوار پیشرفت رنگی بالای کارت */
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b6b, #ffd700, #6bffb8, #6bc8ff);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 12px rgba(255,215,0,0.7);
+  }
+
+  /* منوی دکمه‌ها - یک ستون */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .menu-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 22px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: right;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff6b6b, #c0392b);
+    box-shadow: 0 6px 0 #7b1a1a, 0 12px 22px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .menu-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .menu-btn:hover::before {
+    transform: translateX(100%);
+  }
+
+  .menu-btn:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 10px 0 #7b1a1a, 0 18px 30px rgba(0,0,0,0.55), 0 0 25px rgba(255,107,107,0.7);
+  }
+
+  .menu-btn:active {
+    transform: translateY(2px) scale(0.98);
+    animation: shake 0.3s ease;
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .menu-btn .icon-circle {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.3), 0 0 12px rgba(255,255,255,0.25);
+  }
+
+  .menu-btn .btn-text {
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  /* رنگ‌بندی متنوع دکمه‌ها */
+  .menu-btn:nth-child(1) { background: linear-gradient(135deg, #ff6b6b, #c0392b); box-shadow: 0 6px 0 #7b1a1a, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(2) { background: linear-gradient(135deg, #f7971e, #d35400); box-shadow: 0 6px 0 #7e3300, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(3) { background: linear-gradient(135deg, #fbd786, #c9a227); box-shadow: 0 6px 0 #6e5810, 0 12px 22px rgba(0,0,0,0.45); color:#2b1e00; }
+  .menu-btn:nth-child(4) { background: linear-gradient(135deg, #6bffb8, #1e8f5a); box-shadow: 0 6px 0 #0e4a2d, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(5) { background: linear-gradient(135deg, #6bc8ff, #1e6fa8); box-shadow: 0 6px 0 #0e3754, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(6) { background: linear-gradient(135deg, #b06bff, #6a1ea8); box-shadow: 0 6px 0 #360e54, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(7) { background: linear-gradient(135deg, #ff6bd0, #a81e7a); box-shadow: 0 6px 0 #540e3d, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(8) { background: linear-gradient(135deg, #6bffd4, #1e8f85); box-shadow: 0 6px 0 #0e4a43, 0 12px 22px rgba(0,0,0,0.45); }
+  .menu-btn:nth-child(9) { background: linear-gradient(135deg, #ffb36b, #a85a1e); box-shadow: 0 6px 0 #542c0e, 0 12px 22px rgba(0,0,0,0.45); }
+
+  /* دکمه مرور تمام سوالات */
+  .review-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #1a1a2e;
+    background: linear-gradient(135deg, #ffd700, #ffb347, #ffd700);
+    box-shadow: 0 7px 0 #8a6d00, 0 14px 28px rgba(0,0,0,0.5), 0 0 25px rgba(255,215,0,0.5);
+    margin-top: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+
+  .review-btn:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 11px 0 #8a6d00, 0 20px 34px rgba(0,0,0,0.6), 0 0 35px rgba(255,215,0,0.9);
+  }
+
+  .review-btn:active {
+    transform: translateY(2px) scale(0.98);
+    animation: shake 0.3s ease;
+  }
+
+  /* صفحه کارت سوال */
+  .card-screen {
+    display: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-screen.active {
+    display: block;
+  }
+
+  .card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #6b7280, #374151);
+    box-shadow: 0 5px 0 #1f2937, 0 10px 18px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #1f2937, 0 14px 24px rgba(0,0,0,0.5), 0 0 18px rgba(107,114,128,0.8);
+  }
+
+  .back-btn:active {
+    transform: translateY(2px);
+    animation: shake 0.3s ease;
+  }
+
+  .counter {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffd700;
+    background: rgba(255,215,0,0.12);
+    padding: 10px 22px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,215,0,0.4);
+    box-shadow: 0 0 15px rgba(255,215,0,0.2);
+  }
+
+  /* کارت چرخشی */
+  .flashcard-wrapper {
+    perspective: 1400px;
+    width: 100%;
+    min-height: 420px;
+    margin-bottom: 22px;
+  }
+
+  .flashcard {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+
+  .flashcard.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 26px;
+    padding: 32px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    border: 2px solid rgba(255,215,0,0.45);
+    overflow-y: auto;
+  }
+
+  .card-front {
+    background: linear-gradient(145deg, #1e1b4b, #312e81, #1e1b4b);
+    color: #fff;
+  }
+
+  .card-back {
+    background: linear-gradient(145deg, #0f3d2e, #14532d, #0f3d2e);
+    color: #eafff2;
+    transform: rotateY(180deg);
+  }
+
+  .card-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    background: radial-gradient(circle at 20% 20%, rgba(255,215,0,0.15), transparent 50%);
+    pointer-events: none;
+  }
+
+  .card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    margin-bottom: 18px;
+    border: 2px solid rgba(255,215,0,0.5);
+    box-shadow: 0 0 22px rgba(255,215,0,0.35), inset 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .question-text {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.9;
+    margin-bottom: 22px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .answer-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.9;
+    text-align: right;
+    width: 100%;
+    padding: 0 6px;
+  }
+
+  .tap-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffd700, #ffb347);
+    color: #1a1a2e;
+    font-size: 1.1rem;
+    font-weight: 800;
+    box-shadow: 0 5px 0 #8a6d00, 0 10px 20px rgba(0,0,0,0.4), 0 0 18px rgba(255,215,0,0.5);
+    animation: pulseHint 1.8s ease-in-out infinite;
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  @keyframes pulseHint {
+    0%,100% { transform: scale(1); box-shadow: 0 5px 0 #8a6d00, 0 10px 20px rgba(0,0,0,0.4), 0 0 18px rgba(255,215,0,0.5); }
+    50% { transform: scale(1.06); box-shadow: 0 5px 0 #8a6d00, 0 12px 26px rgba(0,0,0,0.5), 0 0 30px rgba(255,215,0,0.9); }
+  }
+
+  /* دکمه‌های قبلی و بعدی */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .prev-btn {
+    background: linear-gradient(135deg, #6bc8ff, #1e6fa8);
+    box-shadow: 0 6px 0 #0e3754, 0 12px 22px rgba(0,0,0,0.45);
+  }
+
+  .next-btn {
+    background: linear-gradient(135deg, #6bffb8, #1e8f5a);
+    box-shadow: 0 6px 0 #0e4a2d, 0 12px 22px rgba(0,0,0,0.45);
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #0e3754, 0 18px 28px rgba(0,0,0,0.55), 0 0 22px rgba(107,200,255,0.8);
+  }
+
+  .next-btn:hover:not(:disabled) {
+    box-shadow: 0 10px 0 #0e4a2d, 0 18px 28px rgba(0,0,0,0.55), 0 0 22px rgba(107,255,184,0.8);
+  }
+
+  .nav-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    animation: shake 0.3s ease;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: 0 3px 0 #333;
+  }
+
+  /* پاسخ‌های طولانی اسکرول */
+  .card-face::-webkit-scrollbar {
+    width: 8px;
+  }
+  .card-face::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+  }
+  .card-face::-webkit-scrollbar-thumb {
+    background: rgba(255,215,0,0.6);
+    border-radius: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .main-title { font-size: 1.35rem; }
+    .sub-title { font-size: 1.05rem; }
+    .teacher { font-size: 0.95rem; padding: 5px 14px; }
+    .logo { width: 90px; height: 90px; }
+    .menu-btn { font-size: 1.05rem; padding: 14px 14px; gap: 10px; }
+    .menu-btn .icon-circle { width: 48px; height: 48px; font-size: 1.5rem; }
+    .question-text { font-size: 1.15rem; }
+    .answer-text { font-size: 1.05rem; }
+    .flashcard-wrapper, .flashcard { min-height: 380px; }
+    .card-face { padding: 22px 16px; }
+    .nav-btn { font-size: 1rem; padding: 13px 10px; }
+    .back-btn { font-size: 0.95rem; padding: 10px 16px; }
+    .counter { font-size: 0.95rem; padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- پس‌زمینه متحرک -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+  <!-- هدر -->
+  <header>
+    <img src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو" class="logo">
+    <h1 class="main-title">چالش کارت دین و زندگی پایه دهم مشترک</h1>
+    <div class="sub-title">درس نهم: اعتماد بر او</div>
+    <div class="teacher">تهیه و تنظیم: زهره دلفان — استان لرستان</div>
+  </header>
+
+  <!-- نوار پیشرفت -->
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div class="menu" id="menu"></div>
+
+  <!-- دکمه مرور تمام سوالات -->
+  <button class="review-btn" id="reviewBtn" onclick="startReview()">
+    <span>🔄</span>
+    <span>مرور تمام سوالات</span>
+  </button>
+
+  <!-- صفحه کارت سوال -->
+  <div class="card-screen" id="cardScreen">
+    <div class="card-top-bar">
+      <button class="back-btn" onclick="backToMenu()">
+        <span>⬅</span>
+        <span>بازگشت به منو</span>
+      </button>
+      <div class="counter" id="counter">سوال ۱ از ۱</div>
+    </div>
+
+    <div class="flashcard-wrapper">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="card-face card-front">
+          <div class="card-icon" id="frontIcon">❓</div>
+          <div class="question-text" id="questionText"></div>
+          <div class="tap-hint">👆 برای دیدن پاسخ ضربه بزنید</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-icon">✅</div>
+          <div class="answer-text" id="answerText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn prev-btn" id="prevBtn" onclick="prevQuestion()">
+        <span>➡</span>
+        <span>سوال قبلی</span>
+      </button>
+      <button class="nav-btn next-btn" id="nextBtn" onclick="nextQuestion()">
+        <span>سوال بعدی</span>
+        <span>⬅</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- داده‌های سوالات بر اساس بخش‌های فایل ---------- */
+const sections = [
+  {
+    title: "۱- تدبر در آیات قرآن و حدیث",
+    icon: "📖",
+    color: "#ff6b6b",
+    questions: [
+      {
+        q: "پیام آیه شریفه «و عسی ان تکرهوا شیئا و هو خیر لکم» (چه بسا از چیزی بدتان آید درحالی که برای شما خیر است) را بیان کنید؟",
+        a: "پذیرش مصلحت خداوند."
+      },
+      {
+        q: "پیام حدیث امام علی (ع): «برای اصلاح کار آنان که بر تو توکل می‌کنند از خودشان آماده‌تری» چیست؟",
+        a: "رابطه توکل و پذیرش مصلحت خداوند."
+      },
+      {
+        q: "پیام حدیث امام علی (ع): «اگر مصیبت‌ها بر آنان فرو بارد، به تو پناه آورند و روی به درگاه تو دارند» چیست؟",
+        a: "رابطه توکل و پذیرش مصلحت خداوند."
+      },
+      {
+        q: "طبق آیه ۱۵۹ سوره آل عمران، چه رفتارهایی باعث جذب مردم به پیامبر اکرم (ص) می‌شد؟",
+        a: "نرم‌خویی و مهربانی پیامبر (ص) با مردم و دوری از تندخویی و سخت‌دلی."
+      },
+      {
+        q: "براساس آیه ۱۵۹ سوره آل عمران، انسان پیش از توکل بر خداوند چه مراحلی را باید انجام دهد؟",
+        a: "عفو و گذشت، طلب آمرزش، مشورت با دیگران و تصمیم‌گیری؛ سپس توکل بر خدا."
+      },
+      {
+        q: "طبق آیات ۱۵۹ و ۱۶۰ سوره آل عمران، چرا مومنان باید تنها بر خداوند توکل کنند؟",
+        a: "زیرا یاری و پیروزی به دست خداوند است و اگر خداوند کسی را یاری کند، هیچ کس نمی‌تواند بر او غلبه کند."
+      }
+    ]
+  },
+  {
+    title: "۲- درستی یا نادرستی گزاره‌ها",
+    icon: "✅",
+    color: "#f7971e",
+    questions: [
+      {
+        q: "درستی یا نادرستی: توکل بر خدا به معنای سپردن خود به خداوند و اعتماد کردن بر اوست. (ص / غ)",
+        a: "✔️ ص (درست)"
+      },
+      {
+        q: "درستی یا نادرستی: انسان متوکل، تلاش و فعالیت خود را کنار می‌گذارد و همه کارها را به خدا واگذار می‌کند. (ص / غ)",
+        a: "❌ غ (نادرست)"
+      },
+      {
+        q: "درستی یا نادرستی: انسان متوکل می‌داند که خداوند از مصلحت واقعی او آگاه است، حتی اگر خودش آن مصلحت را نداند. (ص / غ)",
+        a: "✔️ ص (درست)"
+      },
+      {
+        q: "درستی یا نادرستی: توکل واقعی به معنای گفتن لفظی جمله «خدایا، بر تو توکل می‌کنم» است. (ص / غ)",
+        a: "❌ غ (نادرست)"
+      },
+      {
+        q: "درستی یا نادرستی: انسان متوکل برای رسیدن به هدف، فکر می‌کند، مشورت می‌کند و بهترین راه ممکن را انتخاب می‌کند. (ص / غ)",
+        a: "✔️ ص (درست)"
+      }
+    ]
+  },
+  {
+    title: "۳- گزینه صحیح را انتخاب کنید",
+    icon: "🎯",
+    color: "#fbd786",
+    questions: [
+      {
+        q: "انسان متوکل پس از انجام وظیفه خود چه می‌کند؟\nالف) از ادامه فعالیت دست می‌کشد\nب) نتیجه را به خدا می‌سپارد و به حمایت او اعتماد می‌کند\nج) از دیگران انتظار دارد همه مشکلاتش را حل کنند\nد) فقط به نتیجه کار خود توجه می‌کند",
+        a: "ب) نتیجه را به خدا می‌سپارد و به حمایت او اعتماد می‌کند. (صحیح)"
+      },
+      {
+        q: "کدام گزینه از شرایط توکل واقعی است؟\nالف) نادیده گرفتن مسئولیت‌ها\nب) کنار گذاشتن مشورت\nج) انتخاب بهترین راه ممکن با عزم و اراده محکم\nد) منتظر ماندن بدون تلاش",
+        a: "ج) انتخاب بهترین راه ممکن با عزم و اراده محکم. (صحیح)"
+      },
+      {
+        q: "حقیقت توکل بر خدا چیست؟\nالف) کنار گذاشتن تلاش و فعالیت\nب) سپردن خود به خداوند و اعتماد بر او\nج) انجام ندادن مسئولیت‌های فردی\nد) تکیه کردن صرف بر توانایی‌های خود",
+        a: "ب) سپردن خود به خداوند و اعتماد بر او. (صحیح)"
+      },
+      {
+        q: "پیام اصلی گفت‌وگوی پیامبر (ص) با گروهی که خود را متوکل می‌دانستند، چیست؟\nالف) توکل یعنی دوری از فعالیت و کار\nب) توکل یعنی کمک خواستن از دیگران در همه امور\nج) توکل با تلاش، فعالیت و مسئولیت‌پذیری همراه است\nد) انسان متوکل نیازی به تصمیم‌گیری ندارد.",
+        a: "ج) توکل با تلاش، فعالیت و مسئولیت‌پذیری همراه است. (صحیح)"
+      }
+    ]
+  },
+  {
+    title: "۴- ارتباط مفاهیم را کشف کنید",
+    icon: "🔗",
+    color: "#6bffb8",
+    questions: [
+      {
+        q: "ارتباط مفاهیم: «سپردن خود به خداوند و اعتماد به او» با کدام مفهوم مرتبط است؟",
+        a: "۱- حقیقت توکل بر خدا"
+      },
+      {
+        q: "ارتباط مفاهیم: «انجام وظیفه و تلاش و سپردن نتیجه کار به خداوند» با کدام مفهوم مرتبط است؟",
+        a: "۲- انسان متوکل"
+      },
+      {
+        q: "ارتباط مفاهیم: «انتخاب بهترین راه، تفکر و مشورت و داشتن عزم و اراده محکم» با کدام مفهوم مرتبط است؟",
+        a: "۳- شرایط توکل واقعی"
+      },
+      {
+        q: "ارتباط مفاهیم: «حمایت و یاری خداوند و قرار گرفتن در مسیر خیر و صلاح» با کدام مفهوم مرتبط است؟",
+        a: "۴- نتیجه اعتماد به خداوند"
+      }
+    ]
+  },
+  {
+    title: "۵- اصطلاحات را تعریف کنید",
+    icon: "📚",
+    color: "#6bc8ff",
+    questions: [
+      {
+        q: "اصطلاح «توکل» را تعریف کنید.",
+        a: "توکل بر خدا به معنای سپردن خود به خداوند و اعتماد کردن به اوست."
+      }
+    ]
+  },
+  {
+    title: "۶- درک مطلب",
+    icon: "🧠",
+    color: "#b06bff",
+    questions: [
+      {
+        q: "متن: مریم تصمیم داشت در یک مسابقه علمی شرکت کند. او برای موفقیت، ابتدا منابع مورد نیاز را جمع‌آوری کرد، برنامه‌ریزی دقیقی انجام داد و از معلم خود راهنمایی و مشورت گرفت. سپس با جدیت و پشتکار به مطالعه و تمرین پرداخت. با وجود تمام تلاش‌هایش، روز اعلام نتیجه متوجه شد که رتبه مورد نظرش را کسب نکرده است. ابتدا ناراحت شد ولی تصمیم گرفت از تجربه خود درس بگیرد، تلاشش را ادامه دهد و نتیجه کارهایش را به خداوند بسپارد.\n\nالف) کدام رفتارهای مریم نشان‌دهنده توکل واقعی او پیش از اعلام نتیجه مسابقه بود؟",
+        a: "برنامه‌ریزی، تفکر، مشورت با معلم، انتخاب راه مناسب و تلاش و پشتکار."
+      },
+      {
+        q: "متن: مریم تصمیم داشت در یک مسابقه علمی شرکت کند... (ادامه متن)\n\nب) چرا مریم با وجود نرسیدن به نتایج دلخواه، تصمیم گرفت اعتماد خود را به خداوند حفظ کند؟",
+        a: "زیرا می‌دانست ممکن است نتیجه دلخواه او به مصلحت واقعی‌اش نباشد و خداوند از خیر و صلاح او آگاه‌تر است."
+      },
+      {
+        q: "متن: مریم تصمیم داشت در یک مسابقه علمی شرکت کند... (ادامه متن)\n\nج) آیا رفتار مریم نشان می‌دهد که توکل به معنای کنار گذاشتن تلاش است؟ چرا؟",
+        a: "خیر، زیرا او تمام وظایف خود را انجام داد و پس از تلاش، نتیجه را به خداوند سپرد."
+      }
+    ]
+  },
+  {
+    title: "۷- پاسخ کوتاه",
+    icon: "✏️",
+    color: "#ff6bd0",
+    questions: [
+      {
+        q: "طبق سخن امام صادق (ع)، خداوند به کسانی که بر او اعتماد می‌کنند، چه وعده‌ای داده است؟",
+        a: "هر کس از مردم ناامید شود و به خداوند اعتماد کند، خداوند از جایی که گمان نمی‌برد، نیاز او را برطرف می‌کند."
+      },
+      {
+        q: "چرا باید فقط بر خدا توکل کرد؟ مگر خداوند دارای چه ویژگی‌هایی است؟",
+        a: "زیرا خداوند پروردگار جهانیان است و همه نماز، عبادت، زندگی و مرگ ما برای اوست؛ همچنین او یگانه است و هیچ شریکی ندارد؛ بنابراین تنها او شایسته توکل و اعتماد است."
+      },
+      {
+        q: "چرا بر غیر خدا نمی‌توان توکل کرد؟",
+        a: "چون هیچ‌کس و هیچ قدرتی شریک خدا نیست و توانایی و اختیار مستقل ندارد. خداوند تنها مالک و تدبیرکننده جهان است؛ پس توکل بر غیر خدا بی‌فایده است."
+      },
+      {
+        q: "برای رسیدن به یک تصمیم بهتر، چه مراحلی را طی کنیم تا به تصمیم درست برسیم؟",
+        a: "ابتدا با افراد آگاه و دلسوز مشورت کنیم؛ سپس جوانب کار را بررسی کرده و تصمیم و عزم راسخ داشته باشیم و در پایان بر خداوند توکل کنیم و کار را انجام دهیم."
+      },
+      {
+        q: "پیامبر اکرم (ص) خطاب به مردمی که به بهانه توکل بر خدا اهل کار و فعالیت نبودند، چه فرمود؟",
+        a: "شما توکل‌کننده بر خدا نیستید بلکه سربار دیگران هستید."
+      },
+      {
+        q: "پیام بیت زیر چیست؟\n«گر توکل می‌کنی در کار کن **** کشت کن پس تکیه بر جبار کن»",
+        a: "توکل، جانشین تنبلی و ندانم‌کاری افراد نیست بلکه کمک‌کننده و امیددهنده به کسی است که اهل همت، تعقل و پشتکار می‌باشد."
+      },
+      {
+        q: "چرا انسان متوکل باید پیش از سپردن نتیجه کار به خداوند، تمام تلاش خود را انجام دهد؟",
+        a: "زیرا توکل واقعی با مسئولیت‌پذیری و انجام وظیفه همراه است و جایگزین تلاش انسان نمی‌شود."
+      },
+      {
+        q: "منظور از اینکه خداوند از مصلحت انسان آگاه‌تر است، چیست؟",
+        a: "یعنی خداوند از خیر و زیان واقعی انسان آگاه است، حتی اگر انسان از آن آگاهی نداشته باشد."
+      }
+    ]
+  },
+  {
+    title: "۸- پاسخ تشریحی",
+    icon: "📝",
+    color: "#6bffd4",
+    questions: [
+      {
+        q: "معنای توکل و اعتماد به خدا چیست؟",
+        a: "توکل و اعتماد به خداوند، جایگزین تلاش و فعالیت انسان نیست؛ بلکه انسان متوکل وظیفه خود را در هر کاری انجام می‌دهد و نهایت تلاش خود را می‌کند، اما نتیجه کار را به خدا می‌سپارد و به آنچه خداوند برای او بخواهد اعتماد می‌کند و خود را تحت حمایت خداوند قرار می‌دهد."
+      },
+      {
+        q: "«انسان متوکل» چگونه «مصلحت» خداوند را می‌پذیرد؟",
+        a: "انسان متوکل می‌داند که در صورت تفکر و مشورت در کار و انجام وظیفه‌ای که تشخیص می‌دهد، هر نتیجه‌ای که به دست آید، به مصلحت اوست، گرچه خود به آن مصلحت آگاه نباشد؛ زیرا نظام خلقت در دست خداست و او آینده‌ای را می‌بیند که ما نمی‌بینیم و به مصلحت‌هایی توجه دارد که ما درک نمی‌کنیم. گاهی چیزهایی را به نفع خود می‌پنداریم درحالی‌که به ضرر ماست یا اموری را به ضرر خود می‌دانیم درحالی‌که به نفع ماست. در این مواقع است که خدایی که از هر کس به بندگانش مهربان‌تر است، آن چیزی را برای انسان متوکل رقم می‌زند که به خیر و صلاح اوست."
+      },
+      {
+        q: "شرایط توکل را بیان کنید؟ (۱)",
+        a: "توکل کردن فقط به معنای گفتن لفظی جمله «خدایا، بر تو توکل می‌کنم» نیست؛ بلکه انسان باید در قلب خود حقیقتاً بر خدا توکل کند، زیرا او خالق همه چیز است و هر اتفاقی در عالم رخ می‌دهد به اذن او صورت می‌پذیرد؛ بنابراین تکیه‌گاه حقیقی انسان‌ها خود اوست."
+      },
+      {
+        q: "شرایط توکل را بیان کنید؟ (۲)",
+        a: "توکل در جایی درست است که انسان مسئولیت و وظیفه خود را به خوبی انجام دهد؛ یعنی فکر و اندیشه خود را به کار گیرد، با دیگران مشورت کند، بهترین راه ممکن را انتخاب نماید و با عزم و اراده محکم برای رسیدن به مقصود تلاش کند. در این صورت است که می‌توان بر خدا توکل کرد؛ زیرا توکل، جانشین تنبلی و ندانم‌کاری افراد نیست بلکه کمک‌کننده و امیددهنده به کسی است که اهل همت، تعقل و پشتکار می‌باشد."
+      }
+    ]
+  },
+  {
+    title: "۹- اندیشه و تحقیق",
+    icon: "💡",
+    color: "#ffb36b",
+    questions: [
+      {
+        q: "با توجه به آیات، روایات و توضیحات درس، آثار و فواید توکل را ذکر کنید.",
+        a: "ایجاد آرامش و اطمینان قلبی — افزایش امید و نشاط — نترسیدن از مشکلات و داشتن شجاعت — رهایی از نگرانی و اضطراب — افزایش قدرت روحی برای مقابله با سختی‌ها — رسیدن به عزت و سربلندی — کمک به انسان برای تلاش بیشتر و رسیدن به موفقیت — بی‌نیازی از غیر خدا و دل نبستن به قدرت‌های غیرالهی."
+      },
+      {
+        q: "آیا توکل، سبب تنبلی می‌شود یا تحرک؟ چرا؟",
+        a: "توکل سبب تحرک و تلاش می‌شود، نه تنبلی؛ زیرا انسان متوکل با اعتماد به خدا برای رسیدن به هدف خود تلاش می‌کند، از عقل و توانایی‌هایش استفاده می‌کند، با دیگران مشورت می‌کند و اسباب و امکانات لازم را به کار می‌گیرد؛ سپس نتیجه را به خداوند می‌سپارد. بنابراین، توکل به معنای دست روی دست گذاشتن نیست؛ بلکه یعنی تلاش و انجام وظیفه همراه با اعتماد به خداوند."
+      },
+      {
+        q: "شرایط توکل حقیقی کدام‌اند؟",
+        a: "ایمان و اعتماد به قدرت و حکمت خداوند — شناخت وظیفه و هدف درست — استفاده از عقل، توانایی‌ها و امکانات موجود — تلاش و انجام دادن وظیفه — مشورت با افراد آگاه و دلسوز — تصمیم‌گیری و داشتن عزم راسخ — سپردن نتیجه کار به خداوند و راضی بودن به مقدرات الهی."
+      }
+    ]
+  }
+];
+
+/* ---------- ساخت منو ---------- */
+const menuEl = document.getElementById('menu');
+
+sections.forEach((sec, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'menu-btn';
+  btn.innerHTML = `
+    <span class="icon-circle">${sec.icon}</span>
+    <span class="btn-text">${sec.title}</span>
+  `;
+  btn.addEventListener('click', () => {
+    playClickSound();
+    openSection(idx);
+  });
+  menuEl.appendChild(btn);
+});
+
+/* ---------- وضعیت ---------- */
+let currentSection = -1;
+let currentQuestionIndex = 0;
+let reviewMode = false;
+let allQuestions = [];
+
+/* ---------- باز کردن بخش ---------- */
+function openSection(sectionIndex) {
+  reviewMode = false;
+  currentSection = sectionIndex;
+  currentQuestionIndex = 0;
+  showCardScreen();
+  renderQuestion();
+  updateProgress();
+}
+
+/* ---------- مرور تمام سوالات ---------- */
+function startReview() {
+  playClickSound();
+  reviewMode = true;
+  allQuestions = [];
+  sections.forEach(sec => {
+    sec.questions.forEach(q => {
+      allQuestions.push({ ...q, sectionTitle: sec.title, sectionIcon: sec.icon, color: sec.color });
+    });
+  });
+  currentQuestionIndex = 0;
+  showCardScreen();
+  renderQuestion();
+  updateProgress();
+}
+
+function showCardScreen() {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('reviewBtn').style.display = 'none';
+  document.querySelector('.progress-bar').style.display = 'block';
+  document.getElementById('cardScreen').classList.add('active');
+}
+
+function backToMenu() {
+  playClickSound();
+  document.getElementById('cardScreen').classList.remove('active');
+  document.getElementById('menu').style.display = 'flex';
+  document.getElementById('reviewBtn').style.display = 'flex';
+  document.getElementById('flashcard').classList.remove('flipped');
+  reviewMode = false;
+  currentSection = -1;
+  currentQuestionIndex = 0;
+  updateProgress();
+}
+
+/* ---------- نمایش سوال ---------- */
+function renderQuestion() {
+  const flashcard = document.getElementById('flashcard');
+  flashcard.classList.remove('flipped');
+
+  let q, a, sectionTitle, total, index, color;
+
+  if (reviewMode) {
+    const item = allQuestions[currentQuestionIndex];
+    q = item.q;
+    a = item.a;
+    sectionTitle = item.sectionTitle;
+    total = allQuestions.length;
+    index = currentQuestionIndex;
+    color = item.color;
+  } else {
+    const sec = sections[currentSection];
+    const item = sec.questions[currentQuestionIndex];
+    q = item.q;
+    a = item.a;
+    sectionTitle = sec.title;
+    total = sec.questions.length;
+    index = currentQuestionIndex;
+    color = sec.color;
+  }
+
+  document.getElementById('questionText').textContent = q;
+  document.getElementById('answerText').textContent = a;
+
+  const iconEl = document.getElementById('frontIcon');
+  iconEl.textContent = reviewMode ? '🔄' : sections[currentSection].icon;
+
+  // رنگ نوار بالا بر اساس بخش
+  document.getElementById('counter').textContent = `سوال ${toPersian(index + 1)} از ${toPersian(total)}`;
+  document.getElementById('counter').style.borderColor = color;
+  document.getElementById('counter').style.color = color;
+
+  // دکمه‌های قبلی و بعدی
+  document.getElementById('prevBtn').disabled = (index === 0);
+  document.getElementById('nextBtn').disabled = (index === total - 1);
+}
+
+/* ---------- چرخش کارت ---------- */
+function flipCard() {
+  playFlipSound();
+  const flashcard = document.getElementById('flashcard');
+  flashcard.classList.toggle('flipped');
+}
+
+/* ---------- سوال قبلی / بعدی ---------- */
+function prevQuestion() {
+  playClickSound();
+  if (reviewMode) {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex--;
+      renderQuestion();
+      updateProgress();
+    }
+  } else {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex--;
+      renderQuestion();
+      updateProgress();
+    }
+  }
+}
+
+function nextQuestion() {
+  playClickSound();
+  if (reviewMode) {
+    if (currentQuestionIndex < allQuestions.length - 1) {
+      currentQuestionIndex++;
+      renderQuestion();
+      updateProgress();
+    }
+  } else {
+    if (currentQuestionIndex < sections[currentSection].questions.length - 1) {
+      currentQuestionIndex++;
+      renderQuestion();
+      updateProgress();
+    }
+  }
+}
+
+/* ---------- نوار پیشرفت ---------- */
+function updateProgress() {
+  const fill = document.getElementById('progressFill');
+  if (reviewMode) {
+    const pct = ((currentQuestionIndex + 1) / allQuestions.length) * 100;
+    fill.style.width = pct + '%';
+  } else if (currentSection >= 0) {
+    const total = sections[currentSection].questions.length;
+    const pct = ((currentQuestionIndex + 1) / total) * 100;
+    fill.style.width = pct + '%';
+  } else {
+    fill.style.width = '0%';
+  }
+}
+
+/* ---------- تبدیل اعداد به فارسی ---------- */
+function toPersian(n) {
+  const persian = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).split('').map(d => persian[+d] ?? d).join('');
+}
+
+/* ---------- صداها ---------- */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playClickSound() {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.12);
+  } catch (e) {}
+}
+
+function playFlipSound() {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(520, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+  } catch (e) {}
+}
+
+/* ---------- ذرات نورانی ---------- */
+(function createParticles() {
+  const container = document.getElementById('particles');
+  const count = 45;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

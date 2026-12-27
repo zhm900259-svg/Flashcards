@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک - درس یازدهم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background: #0b0f1a;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+/* پس‌زمینه متحرک با ذرات نورانی */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #1a2340 0%, #0b0f1a 60%),
+              radial-gradient(circle at 80% 80%, #221a3a 0%, transparent 60%);
+}
+.bg-particles span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,215,0,0.9), rgba(255,215,0,0));
+  animation: floatUp linear infinite;
+  opacity: 0.5;
+  filter: blur(1px);
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* هدر */
+header {
+  text-align: center;
+  padding: 15px 10px 25px;
+  position: relative;
+}
+.logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  padding: 5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  margin-bottom: 10px;
+  border: 3px solid #ffd700;
+  animation: logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100% { box-shadow: 0 4px 15px rgba(0,0,0,0.4), 0 0 0 0 rgba(255,215,0,0.6); }
+  50% { box-shadow: 0 4px 15px rgba(0,0,0,0.4), 0 0 25px 8px rgba(255,215,0,0.35); }
+}
+.course-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  background: linear-gradient(90deg,#ffd700,#ff8a00,#ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(255,215,0,0.25);
+  margin-bottom: 8px;
+}
+.lesson-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #9fe8ff;
+  margin-bottom: 6px;
+}
+.teacher {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffe08a;
+  background: rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.35);
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 30px;
+  box-shadow: 0 0 15px rgba(255,215,0,0.2);
+}
+
+/* نمای کلی منو */
+.menu-grid {
+  max-width: 720px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.section-btn {
+  position: relative;
+  border: none;
+  border-radius: 22px;
+  padding: 20px 22px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+  background-size: 200% 200%;
+  box-shadow: 0 8px 0 var(--shadow), 0 12px 25px rgba(0,0,0,0.5),
+              inset 0 2px 0 rgba(255,255,255,0.35),
+              0 0 18px var(--glow);
+  border: 2px solid rgba(255,255,255,0.25);
+  transition: transform 0.2s, box-shadow 0.3s, background-position 0.6s;
+  overflow: hidden;
+  animation: btnFloat 4s ease-in-out infinite;
+}
+@keyframes btnFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.section-btn:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 10px 0 var(--shadow), 0 16px 35px rgba(0,0,0,0.6),
+              inset 0 2px 0 rgba(255,255,255,0.4),
+              0 0 35px 6px var(--glow);
+  transform: translateY(-4px) scale(1.02);
+}
+.section-btn:active {
+  animation: shake 0.35s;
+  transform: translateY(3px);
+  box-shadow: 0 4px 0 var(--shadow), 0 6px 15px rgba(0,0,0,0.5);
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+.section-btn .icon-circle {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  border: 2px solid rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 12px rgba(255,255,255,0.4);
+}
+.section-btn .label { flex: 1; line-height: 1.5; }
+.section-btn .count {
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: rgba(0,0,0,0.25);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* دکمه مرور همه سوالات */
+.review-btn {
+  --c1:#7b2ff7; --c2:#f107a3; --c3:#7b2ff7;
+  --shadow:#3d0a6b; --glow:rgba(241,7,163,0.7);
+  margin-top: 10px;
+  font-size: 1.3rem;
+  justify-content: center;
+  text-align: center;
+  animation: btnFloat 3s ease-in-out infinite, glowReview 2.5s ease-in-out infinite;
+}
+@keyframes glowReview {
+  0%,100% { box-shadow: 0 8px 0 var(--shadow), 0 12px 25px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.35), 0 0 18px var(--glow); }
+  50% { box-shadow: 0 8px 0 var(--shadow), 0 12px 25px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.35), 0 0 40px 10px var(--glow); }
+}
+
+/* صفحه فلش کارت */
+.card-screen {
+  display: none;
+  max-width: 720px;
+  margin: 10px auto 40px;
+}
+.card-screen.active { display: block; }
+
+.card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.back-menu-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg,#00b4db,#0083b0);
+  box-shadow: 0 5px 0 #005571, 0 8px 18px rgba(0,0,0,0.4), 0 0 15px rgba(0,180,219,0.6);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.back-menu-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #005571, 0 12px 24px rgba(0,0,0,0.5), 0 0 28px rgba(0,180,219,0.9); }
+.back-menu-btn:active { animation: shake 0.35s; transform: translateY(2px); box-shadow: 0 3px 0 #005571; }
+
+.progress-info {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffe08a;
+  background: rgba(255,215,0,0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,215,0,0.35);
+}
+
+/* نوار پیشرفت رنگی بالای کارت */
+.progress-bar-wrap {
+  width: 100%;
+  height: 12px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#ffd700,#ff8a00,#f107a3,#7b2ff7,#00b4db);
+  background-size: 300% 100%;
+  animation: barShift 3s linear infinite;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 0 15px rgba(255,215,0,0.8);
+}
+@keyframes barShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* کارت چرخشی */
+.flashcard {
+  perspective: 1600px;
+  width: 100%;
+  min-height: 380px;
+  cursor: pointer;
+  position: relative;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 26px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.25);
+  border: 2px solid rgba(255,255,255,0.25);
+  overflow-y: auto;
+}
+.card-front {
+  background: linear-gradient(145deg,#1e2a4a,#132038,#221a3a);
+  border: 2px solid rgba(255,215,0,0.45);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 0 35px rgba(255,215,0,0.08), 0 0 25px rgba(255,215,0,0.2);
+}
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg,#0d3b2e,#0a2f4a,#1a2340);
+  border: 2px solid rgba(0,230,180,0.5);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 0 35px rgba(0,230,180,0.08), 0 0 25px rgba(0,230,180,0.25);
+}
+
+.q-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffd700;
+  background: rgba(255,215,0,0.12);
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,215,0,0.4);
+}
+.a-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4dffcf;
+  background: rgba(77,255,207,0.12);
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(77,255,207,0.4);
+}
+.q-text, .a-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.9;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.a-text { color: #e6fff8; font-weight: 500; }
+.tap-hint {
+  margin-top: 24px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffe08a;
+  background: linear-gradient(135deg,#ff8a00,#ffd700);
+  color: #1a1a1a;
+  padding: 10px 24px;
+  border-radius: 30px;
+  box-shadow: 0 4px 0 #b35f00, 0 8px 18px rgba(0,0,0,0.4), 0 0 18px rgba(255,215,0,0.6);
+  animation: pulseHint 1.6s ease-in-out infinite;
+}
+@keyframes pulseHint {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* دکمه‌های قبلی/بعدی */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+}
+.nav-btn {
+  flex: 1;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  border-radius: 18px;
+  padding: 16px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.prev-btn {
+  background: linear-gradient(135deg,#ff6a00,#ee0979);
+  box-shadow: 0 6px 0 #8a0450, 0 10px 22px rgba(0,0,0,0.5), 0 0 18px rgba(238,9,121,0.6);
+}
+.next-btn {
+  background: linear-gradient(135deg,#00c9a7,#0072ff);
+  box-shadow: 0 6px 0 #003e8a, 0 10px 22px rgba(0,0,0,0.5), 0 0 18px rgba(0,114,255,0.6);
+}
+.nav-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+.nav-btn:active { animation: shake 0.35s; transform: translateY(2px); }
+.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; transform: none; animation: none; }
+.nav-btn .icon-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  border: 2px solid rgba(255,255,255,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .course-title { font-size: 1.25rem; }
+  .lesson-title { font-size: 1.05rem; }
+  .teacher { font-size: 1rem; }
+  .section-btn { font-size: 1.05rem; padding: 16px; }
+  .section-btn .icon-circle { width: 48px; height: 48px; min-width: 48px; font-size: 1.4rem; }
+  .q-text { font-size: 1.15rem; }
+  .a-text { font-size: 1.08rem; }
+  .card-face { padding: 22px 16px; }
+  .flashcard, .card-inner { min-height: 420px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-particles" id="particles"></div>
+
+<header>
+  <img src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو" class="logo">
+  <div class="course-title">چالش کارت دین و زندگی پایه دهم مشترک</div>
+  <div class="lesson-title">درس یازدهم: فضیلت آراستگی</div>
+  <div class="teacher">تهیه و تنظیم کننده: زهره دلفان — استان لرستان</div>
+</header>
+
+<!-- منوی اصلی -->
+<div class="menu-grid" id="menuGrid">
+  <button class="section-btn" style="--c1:#ff6a00;--c2:#ee0979;--c3:#ff6a00;--shadow:#7a0440;--glow:rgba(238,9,121,0.6)" onclick="openSection(0)">
+    <span class="icon-circle">📖</span>
+    <span class="label">۱ — تدبر در آیات قرآن و حدیث</span>
+    <span class="count" id="count0"></span>
+  </button>
+  <button class="section-btn" style="--c1:#00c9a7;--c2:#0072ff;--c3:#00c9a7;--shadow:#003e8a;--glow:rgba(0,114,255,0.6)" onclick="openSection(1)">
+    <span class="icon-circle">✅</span>
+    <span class="label">۲ — درستی یا نادرستی گزاره‌ها</span>
+    <span class="count" id="count1"></span>
+  </button>
+  <button class="section-btn" style="--c1:#8e2de2;--c2:#4a00e0;--c3:#8e2de2;--shadow:#24007a;--glow:rgba(142,45,226,0.6)" onclick="openSection(2)">
+    <span class="icon-circle">🎯</span>
+    <span class="label">۳ — گزینه صحیح را انتخاب کنید</span>
+    <span class="count" id="count2"></span>
+  </button>
+  <button class="section-btn" style="--c1:#f7971e;--c2:#ffd200;--c3:#f7971e;--shadow:#8a6a00;--glow:rgba(255,210,0,0.6)" onclick="openSection(3)">
+    <span class="icon-circle">🔗</span>
+    <span class="label">۴ — ارتباط مفاهیم را کشف کنید</span>
+    <span class="count" id="count3"></span>
+  </button>
+  <button class="section-btn" style="--c1:#11998e;--c2:#38ef7d;--c3:#11998e;--shadow:#0a5c55;--glow:rgba(56,239,125,0.6)" onclick="openSection(4)">
+    <span class="icon-circle">📝</span>
+    <span class="label">۵ — اصطلاحات را تعریف کنید</span>
+    <span class="count" id="count4"></span>
+  </button>
+  <button class="section-btn" style="--c1:#fc466b;--c2:#3f5efb;--c3:#fc466b;--shadow:#1f2f7a;--glow:rgba(63,94,251,0.6)" onclick="openSection(5)">
+    <span class="icon-circle">📚</span>
+    <span class="label">۶ — درک مطلب</span>
+    <span class="count" id="count5"></span>
+  </button>
+  <button class="section-btn" style="--c1:#c31432;--c2:#240b36;--c3:#c31432;--shadow:#1a0628;--glow:rgba(195,20,50,0.6)" onclick="openSection(6)">
+    <span class="icon-circle">💡</span>
+    <span class="label">۷ — پاسخ کوتاه</span>
+    <span class="count" id="count6"></span>
+  </button>
+  <button class="section-btn" style="--c1:#2b5876;--c2:#4e4376;--c3:#2b5876;--shadow:#1a2340;--glow:rgba(78,67,118,0.6)" onclick="openSection(7)">
+    <span class="icon-circle">✍️</span>
+    <span class="label">۸ — پاسخ تشریحی</span>
+    <span class="count" id="count7"></span>
+  </button>
+  <button class="section-btn" style="--c1:#f12711;--c2:#f5af19;--c3:#f12711;--shadow:#8a1608;--glow:rgba(245,175,25,0.6)" onclick="openSection(8)">
+    <span class="icon-circle">🔍</span>
+    <span class="label">۹ — اندیشه و تحقیق</span>
+    <span class="count" id="count8"></span>
+  </button>
+  <button class="section-btn review-btn" onclick="openSection(9)">
+    <span class="icon-circle">🔁</span>
+    <span class="label">مرور تمام سوالات</span>
+    <span class="count" id="count9"></span>
+  </button>
+</div>
+
+<!-- صفحه فلش کارت -->
+<div class="card-screen" id="cardScreen">
+  <div class="card-top-bar">
+    <button class="back-menu-btn" onclick="backToMenu()">⬅ بازگشت به منو</button>
+    <div class="progress-info" id="progressInfo">سوال ۱ از ۱</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="flashcard" id="flashcard" onclick="flipCard()">
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <div class="q-label">❓ سوال</div>
+        <div class="q-text" id="questionText"></div>
+        <div class="tap-hint">👆 برای دیدن پاسخ ضربه بزنید</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="a-label">✅ پاسخ</div>
+        <div class="a-text" id="answerText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn prev-btn" id="prevBtn" onclick="prevCard()">
+      <span class="icon-circle">➡</span> سوال قبلی
+    </button>
+    <button class="nav-btn next-btn" id="nextBtn" onclick="nextCard()">
+      سوال بعدی <span class="icon-circle">⬅</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ============ داده‌های سوالات ============ */
+const sections = [
+  {
+    title: "۱ — تدبر در آیات قرآن و حدیث",
+    cards: [
+      { q: "حدیث پیامبر اکرم (ص) که می‌فرماید: «اِنَّ اللهَ جَمیلٌ وَ یُحِبُّ الجَمال» (خدا زیباست و زیبایی را دوست دارد) به چه فضیلت اخلاقی در انسان اشاره دارد؟", a: "فضیلت آراستگی." },
+      { q: "براساس آیات ۳۱ تا ۳۳ سوره اعراف، خداوند چه اموری را بر مؤمنان حرام کرده است؟", a: "زشتکاری‌ها (چه آشکار و چه پنهان)، گناه، سرکشی به ناحق، شریک قرار دادن برای خدا بدون دلیل، و نسبت دادن چیزهایی که نمی‌دانند به خداوند." },
+      { q: "وقتی یکی از مدعیان زهد، امام صادق (ع) را به دلیل پوشیدن لباس زیبا مورد انتقاد قرار داد و گفت: «جدّ شما این گونه لباس‌ها را نمی‌پوشید»، امام (ع) چه پاسخی دادند؟", a: "امام فرمود در آن زمان مردم در سختی بودند، اما امروز ما در شرایط بهتری هستیم و عموم مردم توانایی پوشیدن چنین لباسی را دارند." },
+      { q: "امام صادق (ع) درباره نپرداختن به خود چه فرموده‌اند؟", a: "خداوند آراستگی و زیبایی را دوست دارد و از نپرداختن به خود و خود را ژولیده نشان دادن، بدش می‌آید." },
+      { q: "امام صادق (ع) درباره نماز خواندن با بوی خوش چه فرموده‌اند؟", a: "دو رکعت نماز که با بوی خوش گزارده شود، بهتر از هفتاد رکعت نماز بدون بوی خوش است." },
+      { q: "براساس آیه ۲۵ سوره قصص، رفتار دختر حضرت شعیب هنگام بازگشت به سوی حضرت موسی (ع) چگونه توصیف شده است؟", a: "در حالی که با شرم و حیا قدم برمی‌داشت، نزد حضرت موسی (ع) آمد و با لحنی متین، محترمانه و کوتاه او را به خانه پدر دعوت کرد." },
+      { q: "امام علی (ع)، آراستن خود برای جلب توجه دیگران را چه کاری برشمردند؟", a: "با انجام این گناه به جنگ با خدا می‌روی." },
+      { q: "امام صادق (ع) پوشیدن لباس نازک و بدن‌نما را نشانه چه چیزی می‌دانستند؟", a: "سستی و ضعف دینداری فرد است؛ چنین لباسی نشانه سستی و ضعف دینداری است." }
+    ]
+  },
+  {
+    title: "۲ — درستی یا نادرستی گزاره‌ها",
+    cards: [
+      { q: "گزاره: خداوند زینت‌های جهان را بر بندگانش حرام کرده است. (درستی یا نادرستی؟)", a: "نادرست (غ)." },
+      { q: "گزاره: حضور در پیشگاه خدا با زینت و آراستگی (لباس پاک و مناسب) باشد. (درستی یا نادرستی؟)", a: "درست (ص)." },
+      { q: "گزاره: آراستگی و حیای کلامی در میان زنان بیش از مردان است. (درستی یا نادرستی؟)", a: "درست (ص)." },
+      { q: "گزاره: آراستگی و حیا فقط محدود به پوشش و لباس انسان است و شامل ابعاد دیگر زندگی نمی‌شود. (درستی یا نادرستی؟)", a: "نادرست (غ)." },
+      { q: "گزاره: انسان عفیف از مقبولیت نزد همسالان و جامعه گریزان است. (درستی یا نادرستی؟)", a: "نادرست (غ)." },
+      { q: "گزاره: کسانی می‌توانند به جزئیات سخن خدا برسند که اهل معرفت (علم و آگاهی) باشند. (درستی یا نادرستی؟)", a: "درست (ص)." },
+      { q: "گزاره: انسان می‌تواند چیزی را که نمی‌داند به خداوند نسبت بدهد. (درستی یا نادرستی؟)", a: "نادرست (غ)." }
+    ]
+  },
+  {
+    title: "۳ — گزینه صحیح را انتخاب کنید",
+    cards: [
+      { q: "کدام‌یک از موارد زیر جزء «آراستگی باطنی» به شمار می‌آید؟\nالف) نظافت و پاکیزگی بدن\nب) حسن خلق، ادب و مهربانی\nج) استفاده از عطر و بوی خوش\nد) شانه زدن موها و مرتب کردن لباس", a: "گزینه ب) حسن خلق، ادب و مهربانی (صحیح)." },
+      { q: "براساس آیه ۳۲ سوره اعراف، زینت‌های الهی و روزی‌های پاک در آخرت اختصاص به چه کسانی دارد؟\nالف) همه انسان‌ها\nب) زاهدان گوشه‌نشین\nج) مؤمنان\nد) ثروتمندان", a: "گزینه ج) مؤمنان (صحیح)." },
+      { q: "کدام گزینه مفهوم صحیح «عفاف» را بیان می‌کند؟\nالف) دوری از حضور در اجتماع و ارتباط با دیگران\nب) حالتی که انسان را در برابر تمایلات نفسانی خود کنترل می‌کند\nج) بی‌توجهی به نیازهای طبیعی انسان\nد) محدود کردن آراستگی و زیبایی ظاهری", a: "گزینه ب) حالتی که انسان را در برابر تمایلات نفسانی خود کنترل می‌کند (صحیح)." },
+      { q: "نیاز به مقبولیت چه تأثیری در زندگی انسان دارد؟\nالف) سبب می‌شود توجه دیگران بیشتر به ظاهر انسان جلب شود.\nب) سبب دوری انسان از هرگونه اختلاف نظر با دیگران می‌شود.\nج) باعث می‌شود انسان از استعدادهای خود غافل شود.\nد) سبب می‌شود انسان استعدادهای خود را کشف و شکوفا کند.", a: "گزینه د) سبب می‌شود انسان استعدادهای خود را کشف و شکوفا کند (صحیح)." }
+    ]
+  },
+  {
+    title: "۴ — ارتباط مفاهیم را کشف کنید",
+    cards: [
+      { q: "مفهوم «بهتر کردن وضع ظاهری و باطنی» با کدام اصطلاح مطابقت دارد؟", a: "۱ — آراستگی." },
+      { q: "مفهوم «جلب توجه دیگران از طریق خودنمایی» با کدام اصطلاح مطابقت دارد؟", a: "۲ — تبرج." },
+      { q: "مفهوم «کنترل تمایلات نفسانی و خواسته‌ها» با کدام اصطلاح مطابقت دارد؟", a: "۳ — عفاف." },
+      { q: "مفهوم «جلب توجه دیگران از طریق بروز استعدادها» با کدام اصطلاح مطابقت دارد؟", a: "۴ — نیاز به مقبولیت." }
+    ]
+  },
+  {
+    title: "۵ — اصطلاحات را تعریف کنید",
+    cards: [
+      { q: "اصطلاح «آراستگی» را تعریف کنید.", a: "بهتر کردن وضع ظاهری و باطنی و زیبا نمودن این دو." },
+      { q: "اصطلاح «عفاف» را تعریف کنید.", a: "عفاف حالت و خصلتی است که انسان با داشتن آن می‌تواند خود را در برابر تندروی‌ها و کندروی‌ها حفظ کند و سبب می‌شود که فرد در مسیر اعتدال و میانه‌روی پیش رود و از آن خارج نشود." },
+      { q: "اصطلاح «تبرج» را تعریف کنید.", a: "برخی انسان‌ها در آراستگی ظاهری و ابراز وجود، دچار تندروی می‌شوند؛ به گونه‌ای که در آراسته کردن خود زیاده‌روی می‌کنند و به خودنمایی می‌رسند. قرآن کریم این حالت را «تبرج» می‌نامد و آن را کاری جاهلانه می‌شمرد." }
+    ]
+  },
+  {
+    title: "۶ — درک مطلب",
+    cards: [
+      { q: "متن: مریم و نرگس برای شرکت در یک جشن آماده می‌شدند. مریم لباس مرتب و آراسته‌ای انتخاب کرد و به نظافت و سادگی ظاهر خود اهمیت می‌داد. اما نرگس تلاش می‌کرد با پوشیدن لباس نامتعارف و استفاده از عطر غلیظ، نگاه همه را به خود معطوف کند.\nالف) رفتار نرگس و مریم چه تفاوتی با هم دارد؟", a: "مریم به دنبال بهتر کردن وضع ظاهری خود در عین حال حفظ سادگی و مرتب بودن است، ولی نرگس در پی زیاده‌روی و خودنمایی و جلب توجه دیگران است." },
+      { q: "براساس متن بالا: ب) هر یک از رفتارهای مریم و نرگس به کدام مفهوم در اسلام اشاره دارد؟", a: "رفتار مریم دارای فضیلت آراستگی است، اما رفتار نرگس بیانگر مفهوم تبرج است." }
+    ]
+  },
+  {
+    title: "۷ — پاسخ کوتاه",
+    cards: [
+      { q: "دو ویژگی و خصلت ذاتی که در همه انسان‌ها وجود دارد را نام ببرید و بگویید جمع میان این دو به چه رفتاری می‌انجامد؟", a: "دو ویژگی ذاتی عبارتند از: «علاقه ذاتی به زیبایی و گریزان بودن از زشتی» و «علاقه ذاتی به عفاف و زندگی عفیفانه». جمع این دو در انسان به رفتاری می‌انجامد که آن را «آراستگی» می‌نامند." },
+      { q: "به خاطر کدام ویژگی‌ها، دختر شعیب از پدر خواست که حضرت موسی (ع) را با پرداخت دستمزد به کار بگیرد؟", a: "رشادت (قوی بودن) و امانت‌داری ایشان." },
+      { q: "عملکرد انسان عفیف در برابر خواسته‌ها و تمایلاتش چگونه است؟", a: "چنین انسانی در برآورده کردن خواسته‌ها و تمایلات خود به گونه‌ای عمل نمی‌کند که به افراط دچار گردد و به طور کامل غرق در آن خواسته‌ها شود و از دیگر نیازها غافل بماند و یا به طور کل آن را کنار بگذارد و به کوتاهی و تفریط برسد." },
+      { q: "زیاده‌روی در آراستگی ظاهری و توجه بیش از حد به آن چه آسیبی به انسان می‌زند؟", a: "به تدریج باعث غفلت انسان از هدف‌های دیگر زندگی و مشغول شدن به کارهایی می‌شود که عاقبتی جز دور شدن از خدا ندارد." },
+      { q: "آیا انسان عفیف، از مقبولیت نزد همسالان و جامعه گریزان است؟", a: "خیر؛ اما خود را با ارزش‌تر از آن می‌داند که بخواهد این مقبولیت را از راه جلب توجه ظاهری به دست بیاورد و خود را در حدّ ابزاری برای هوس‌رانی دیگران قرار دهد." },
+      { q: "عرضه نابجای زیبایی چه پیامدهایی دارد؟", a: "عرضه نابجای زیبایی به جای گرمی بخشیدن به کانون خانواده، عفت و حیا را در جامعه از بین می‌برد و زمینه آسیب‌های جدّی به زنان را فراهم می‌کند." },
+      { q: "آیا آراستگی و حیا محدود به پوشش انسان است؟", a: "خیر؛ آراستگی و حیا محدود به پوشش انسان نیست بلکه ابعاد گوناگونی را در بر می‌گیرد؛ به عنوان مثال یکی از نمونه‌های برجسته آن «آراستگی و حیای در کلام» است." },
+      { q: "«حیای در کلام» از چه چیزی سرچشمه می‌گیرد؟", a: "حیای در کلام ناشی از حیا و عفاف در فکر و اندیشه است." },
+      { q: "«حیای در کلام» را در بین زنان و مردان با هم مقایسه کنید.", a: "یکی از تفاوت‌های زن و مرد نیز در همین جا خود را نشان می‌دهد. وقتی به اطرافیان خود نگاه می‌کنیم، می‌بینیم که این آسیب در میان مردان بیشتر از زنان است و حیای کلامی زنان بیش از مردان است." },
+      { q: "رفتار دختر حضرت شعیب با حضرت موسی (ع) از چه چیز نشأت گرفته بود؟", a: "به خاطر حیا و عفت درونی، ایمان، پاکدامنی و تربیت صحیح خانوادگی او." }
+    ]
+  },
+  {
+    title: "۸ — پاسخ تشریحی",
+    cards: [
+      { q: "انسان‌هایی که از دایره عفاف و زندگی آبرومندانه خارج شده و در دام هرزه‌گری افتاده‌اند در عمق جان و وجدانشان چه احساسی دارند؟", a: "در عمق جان و وجدانشان از وضع و حال خود ناراحت‌اند و وقتی خود را با انسان‌های عفیف مقایسه می‌کنند، از حال خود شرمنده‌اند و به حال آن‌ها غبطه می‌خورند و به خود وعده می‌دهند که روزی به عفاف باز خواهند گشت و جبران زمان از دست رفته را خواهند کرد." },
+      { q: "انسان به طور طبیعی به چه نوع آراستگی در جامعه علاقه دارد؟", a: "انسان به طور طبیعی به آراستگی علاقه دارد و می‌کوشد تا هم درون خود را آراسته کند و هم با ظاهری آراسته در جامعه حضور یابد؛ دیگران نیز کار او را تحسین می‌کنند و همنشینی با او را دوست دارند و از بودن با او لذت می‌برند." },
+      { q: "چند نوع آراستگی داریم؟ توضیح دهید.", a: "دو نوع آراستگی داریم: آراستگی باطنی که نتیجه برخورداری روح انسان از صفات زیبایی همچون ادب، حسن خلق، مهربانی، حیا و عفاف است؛ و آراستگی ظاهری که نتیجه مرتب بودن وضع ظاهر و توجه به نظافت و زیبایی می‌باشد." },
+      { q: "سیره پیامبر اکرم (ص) در توجه به آراستگی ظاهری هنگام ملاقات با دیگران و حضور در جمع چگونه بود؟", a: "هنگامی که کسی درِ خانه پیامبر را می‌زد و قصد ملاقات با ایشان را داشت، آن حضرت ابتدا به آینه نگاه می‌کرد و موهای خود را شانه می‌زد و لباس خود را مرتب‌تر می‌کرد؛ و می‌فرمود: «خدای تعالی دوست دارد وقتی بنده‌اش به سوی دوستان خود می‌رود، آماده و آراسته باشد.» ایشان همچنین همواره خود را معطر می‌کرد و سپس در جمع مردم حاضر می‌شد یا به نماز می‌ایستاد." },
+      { q: "پی شوایان دین به هر یک از گروه مردان و زنان درباره آراستگی ظاهر چه سفارشی فرمودند؟", a: "به عنوان نمونه پیامبر (ص) به مردان می‌فرمود سبیل و موهای بینی خود را کوتاه کنید و به خودتان برسید؛ زیرا این کار بر زیبایی شما می‌افزاید. ایشان همچنین مردان را به کوتاه کردن ناخن سفارش می‌کرد، اما به زنان می‌فرمود ناخن‌های خود را اندکی بلند بگذارند چون برای آنان زیباتر است." },
+      { q: "شیوه پیامبر (ص) و پیشوایان دینی در آراستگی و پاکیزگی چه تأثیری بر جایگاه مسلمانان در میان ملت‌های دیگر گذاشت؟ با ذکر نمونه.", a: "سبب شد که مسلمانان در اندک مدتی به آراسته‌ترین و پاکیزه‌ترین ملت‌های آن عصر تبدیل شوند و سبک لباس پوشیدن آن‌ها الگو و سرمشق ملت‌های دیگر قرار گیرد؛ مثلاً همین لباس بلندی که امروزه در دانشگاه‌های اروپا، اساتید و دانشجویان در هنگام جشن فارغ‌التحصیلی می‌پوشند، از لباس دانشمندان مسلمانی چون ابن‌سینا الگوبرداری شده است." },
+      { q: "«نیاز به مقبولیت» در چه دورانی نمود بیشتری دارد و چه نقشی در شکوفایی استعدادها دارد؟", a: "این نیاز در دوره جوانی و نوجوانی نمود بیشتری دارد و سبب می‌شود که نوجوان و جوان بیشتر به خود بپردازد و توانایی‌ها و استعدادهای خود را کشف و شکوفا کند و در معرض دید دیگران قرار دهد. برخی با نشان دادن استعداد خود در یک رشته ورزشی، برخی دیگر با خلق یک اثر هنری یا کار مؤثر در کارگاه صنعتی و برخی دیگر از راه‌های دیگر تحسین دیگران را برمی‌انگیزند و بر مقبولیت خود می‌افزایند." },
+      { q: "«صفت حیا» مختص چه کسانی است و چگونه در انسان پدید می‌آید؟", a: "صفت ممتاز انسان عفیف به نام «حیا» برای او پیدا می‌رسد؛ یعنی وقتی صحنه‌ای برای او پیش می‌آید که ممکن است شخصیت او آسیب ببیند، حالتی به نام «حیا» در او پیدا می‌شود و عکس‌العملی و رفتاری که حافظ شخصیت اوست را از خود نشان می‌دهد." },
+      { q: "انسان با حیا در مواجهه با تعریف‌های ظاهری دیگران چه واکنشی نشان می‌دهد؟", a: "او حیا می‌کند که برخی افراد به خاطر امور ظاهری و کوچک، زبان به تحسین و تمجید او بگشایند و به او به عنوان ابزاری برای لذت‌جویی نگاه کنند. او در وجود خود، استعداد و ارزش‌های برتر و والاتری می‌یابد که می‌تواند تحسین و احترام واقعی دیگران را برانگیزد." },
+      { q: "نوع آراستگی و پوشش انسان چه رابطه‌ای با میزان عفاف و حیا در روح او دارد؟", a: "به همان میزان که رشته‌های عفاف و حیا در روح انسان قوی و مستحکم می‌شود، نوع آراستگی و پوشش او نیز باوقارتر می‌گردد؛ و به همان میزان نیز که رشته‌های عفاف انسان ضعیف و گسسته می‌شود، آراستگی و پوشش او نیز سبک‌تر می‌گردد و بیشتر جنبه خودنمایی به خود می‌گیرد." },
+      { q: "دریافت نعمت زیبایی چه مسئولیتی برای زنان و دختران به همراه دارد؟", a: "دریافت هر نعمتی از جانب خدا، مسئولیتی را نیز به همراه می‌آورد و نعمت زیبایی نیز نباید در خدمت هوس‌رانان قرار گیرد. مرد بیش از زن در مقابل زیبایی جنس مخالف عکس‌العمل نشان می‌دهد و در رفتار ظاهری نمایان می‌سازد. برای حفظ همین نعمت است که خداوند احکام ویژه‌ای را برای زن قرار داده است تا با عمل به آن از سوءاستفاده و دام‌های گناه در امان بماند." },
+      { q: "«حیای کلامی» چگونه در انسان نمود پیدا می‌کند؟", a: "افرادی که درون آراسته و با حیایی دارند، اصولاً نمی‌توانند از کلماتی استفاده کنند که عفیفانه نباشد. حتی وقتی با کسی اختلاف پیدا می‌کنند و کار به مشاجره و دعوا می‌کشد، نمی‌توانند به طرف مقابل فحش دهند و کلمه رکیکی بر زبان جاری کنند." },
+      { q: "با توجه به شکل پوشش‌های موجود در جامعه برای پسران و دختران، بگویید که کدام یک از آن‌ها عفت افراد را بیشتر تضمین می‌کند؟ چرا؟", a: "پوششی عفت را تضمین می‌کند که دور از خودنمایی و تبرج باشد؛ یعنی بدن‌نما و تنگ نباشد، نازک نباشد و با رنگ‌ها و مدل‌های نامتعارف جلب توجه نکند." }
+    ]
+  },
+  {
+    title: "۹ — اندیشه و تحقیق",
+    cards: [
+      { q: "آراستگی چه تفاوتی با خودنمایی دارد؟", a: "تفاوت این دو در هدف و میزان اندازه است. آراستگی پسندیده است؛ معنای مرتب و تمیز بودن و رسیدگی به وضع ظاهری و باطنی است. انسان عفیف، آراستگی را در حد متعادل نگه می‌دارد. هدف آن، احترام به خود و دیگران و ایجاد حس مثبت است. خودنمایی یا تبرج ناپسند است؛ هدف آن جلب توجه دیگران و دیده شدن به هر قیمتی است. خودنمایی باعث می‌شود انسان ابزاری برای هوس‌رانی دیگران شود و از هدف‌های اصلی زندگی غافل گردد." },
+      { q: "چرا خصلت ارزشمند عفاف در وجود زنان از ارزش بیشتری برخوردار است؟", a: "گرچه عفاف و حیا، مانند هر فضیلت انسانی دیگر، اختصاص به زن ندارد، اما وجود آن در زنان و دختران ارزش بیشتری دارد؛ ۱) بهره‌مندی بیشتر از نعمت زیبایی: زیرا خداوند زنان را بیش از مردان بهره‌مند از نعمت زیبایی کرده است؛ زن، مظهر جمال و زیبایی است و این زیبایی، هم درون او را در بر گرفته و هم ظاهر او را. ۲) ویژگی مردان: مرد بیش از زن در مقابل زیبایی جنس مخالف عکس‌العمل نشان می‌دهد و در رفتار ظاهری نمایان می‌سازد. نتیجه: به همین دلیل زنان به مراقبت و محافظت بیشتری از عفاف نیاز دارند تا زیبایی‌شان مورد سوءاستفاده افرادی که کنترلی بر نفس خود ندارند قرار نگیرد و شخصیت انسانی آن‌ها حفظ شود." }
+    ]
+  }
+];
+
+/* بخش مرور تمام سوالات */
+const allCards = [];
+sections.forEach(sec => sec.cards.forEach(c => allCards.push(c)));
+
+let currentSection = -1;
+let currentIndex = 0;
+let currentList = [];
+let isFlipped = false;
+
+/* ============ صدا ============ */
+let audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now); osc.stop(now + 0.16);
+    } else if (type === 'flip') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.start(now); osc.stop(now + 0.21);
+    } else if (type === 'nav') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(400, now);
+      osc.frequency.exponentialRampToValueAtTime(600, now + 0.07);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now); osc.stop(now + 0.13);
+    }
+  } catch (e) {}
+}
+
+/* ============ نمایش تعداد سوالات ============ */
+sections.forEach((sec, i) => {
+  document.getElementById('count' + i).textContent = sec.cards.length + ' سوال';
+});
+document.getElementById('count9').textContent = allCards.length + ' سوال';
+
+/* ============ منو ============ */
+function openSection(idx) {
+  playSound('click');
+  currentSection = idx;
+  if (idx === 9) {
+    currentList = allCards;
+  } else {
+    currentList = sections[idx].cards;
+  }
+  currentIndex = 0;
+  document.getElementById('menuGrid').style.display = 'none';
+  document.getElementById('cardScreen').classList.add('active');
+  renderCard();
+}
+
+function backToMenu() {
+  playSound('click');
+  document.getElementById('cardScreen').classList.remove('active');
+  document.getElementById('menuGrid').style.display = 'flex';
+}
+
+/* ============ رندر کارت ============ */
+function renderCard() {
+  const card = currentList[currentIndex];
+  const flashcard = document.getElementById('flashcard');
+  flashcard.classList.remove('flipped');
+  isFlipped = false;
+
+  document.getElementById('questionText').textContent = card.q;
+  document.getElementById('answerText').textContent = card.a;
+
+  document.getElementById('progressInfo').textContent =
+    'سوال ' + (currentIndex + 1) + ' از ' + currentList.length;
+
+  const pct = ((currentIndex + 1) / currentList.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  document.getElementById('nextBtn').disabled = currentIndex === currentList.length - 1;
+}
+
+/* ============ چرخش کارت ============ */
+function flipCard() {
+  playSound('flip');
+  const flashcard = document.getElementById('flashcard');
+  flashcard.classList.toggle('flipped');
+  isFlipped = !isFlipped;
+}
+
+/* ============ دکمه‌های قبلی/بعدی ============ */
+function prevCard() {
+  if (currentIndex > 0) {
+    playSound('nav');
+    currentIndex--;
+    renderCard();
+  }
+}
+function nextCard() {
+  if (currentIndex < currentList.length - 1) {
+    playSound('nav');
+    currentIndex++;
+    renderCard();
+  }
+}
+
+/* ============ ذرات پس‌زمینه ============ */
+(function createParticles() {
+  const container = document.getElementById('particles');
+  const count = 40;
+  for (let i = 0; i < count; i++) {
+    const span = document.createElement('span');
+    const size = Math.random() * 6 + 2;
+    span.style.width = size + 'px';
+    span.style.height = size + 'px';
+    span.style.left = Math.random() * 100 + '%';
+    span.style.animationDuration = (Math.random() * 12 + 8) + 's';
+    span.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(span);
+  }
+})();
+
+/* ============ کلیدهای میانبر ============ */
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('cardScreen').classList.contains('active')) return;
+  if (e.key === 'ArrowLeft') nextCard();
+  if (e.key === 'ArrowRight') prevCard();
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+</script>
+</body>
+</html>

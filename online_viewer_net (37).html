@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چالش کارت دین و زندگی پایه دهم مشترک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    --gold:#ffd700;
+    --gold2:#ffb300;
+    --bg1:#0b1026;
+    --bg2:#141a3a;
+    --glass:rgba(255,255,255,0.08);
+  }
+
+  body{
+    font-family:'Vazirmatn', Tahoma, sans-serif;
+    background: radial-gradient(circle at 20% 10%, #1b2452 0%, #0b1026 45%, #05070f 100%);
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    padding-bottom:60px;
+  }
+
+  /* ===== پس‌زمینه متحرک با ذرات نورانی ===== */
+  .particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .particle{
+    position:absolute;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,215,0,0.9), rgba(255,215,0,0));
+    animation: floatUp linear infinite;
+    opacity:0.6;
+  }
+  @keyframes floatUp{
+    0%   { transform: translateY(110vh) scale(0.4); opacity:0; }
+    15%  { opacity:0.8; }
+    85%  { opacity:0.5; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity:0; }
+  }
+
+  /* ===== هدر ===== */
+  header{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:28px 15px 18px;
+  }
+  .logo{
+    width:120px; height:120px; object-fit:contain; border-radius:50%;
+    background:#fff; padding:5px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom:10px;
+    border:3px solid #ffd700;
+  }
+  .main-title{
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight:900;
+    background: linear-gradient(90deg,#ffd700,#fff3b0,#ffb300,#ffd700);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow: 0 0 25px rgba(255,215,0,0.35);
+    line-height:1.5;
+    margin-bottom:8px;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes titleGlow{
+    from{ filter: drop-shadow(0 0 6px rgba(255,215,0,0.35)); }
+    to  { filter: drop-shadow(0 0 18px rgba(255,215,0,0.8)); }
+  }
+  .lesson-name{
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    font-weight:700;
+    color:#9fd0ff;
+    margin-bottom:6px;
+  }
+  .teacher{
+    display:inline-block;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    font-weight:700;
+    color:#0b1026;
+    background: linear-gradient(135deg,#ffd700,#ffe98a,#ffb300);
+    padding:8px 26px;
+    border-radius:40px;
+    box-shadow:0 6px 20px rgba(255,215,0,0.35), inset 0 1px 0 rgba(255,255,255,0.6);
+    margin-top:6px;
+  }
+
+  /* ===== منو ===== */
+  .menu{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+    margin:22px auto 0;
+    padding:0 16px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  /* دکمه‌ها با گرادینت چندلایه، حاشیه نوری، سایه عمقی، افکت سه‌بعدی */
+  .menu-btn{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    width:100%;
+    padding:18px 22px;
+    border:none;
+    border-radius:22px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size: clamp(1.05rem, 2.4vw, 1.28rem);
+    font-weight:800;
+    color:#fff;
+    text-align:right;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 45%),
+      linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow:
+      0 8px 0 rgba(0,0,0,0.35),
+      0 14px 28px rgba(0,0,0,0.45),
+      inset 0 2px 4px rgba(255,255,255,0.4),
+      inset 0 -3px 6px rgba(0,0,0,0.25),
+      0 0 18px var(--glow);
+    border:2px solid rgba(255,255,255,0.25);
+    transition: transform .18s ease, box-shadow .25s ease, filter .25s ease;
+    overflow:hidden;
+  }
+  .menu-btn::before{
+    content:"";
+    position:absolute;
+    top:0; left:-60%;
+    width:55%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform:skewX(-20deg);
+    transition: left .6s ease;
+  }
+  .menu-btn:hover::before{ left:120%; }
+  .menu-btn:hover{
+    transform: translateY(-4px) scale(1.015);
+    filter: brightness(1.12);
+    box-shadow:
+      0 12px 0 rgba(0,0,0,0.35),
+      0 20px 40px rgba(0,0,0,0.55),
+      inset 0 2px 4px rgba(255,255,255,0.5),
+      inset 0 -3px 6px rgba(0,0,0,0.25),
+      0 0 34px var(--glow),
+      0 0 60px var(--glow);
+  }
+  .menu-btn:active{
+    transform: translateY(3px) scale(0.985);
+    animation: shake .28s ease;
+  }
+  @keyframes shake{
+    0%,100%{ transform: translateY(3px) translateX(0); }
+    25%{ transform: translateY(3px) translateX(-4px); }
+    50%{ transform: translateY(3px) translateX(4px); }
+    75%{ transform: translateY(3px) translateX(-2px); }
+  }
+
+  /* آیکون در دایره شیشه‌ای */
+  .icon-circle{
+    flex-shrink:0;
+    width:58px; height:58px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px;
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), rgba(255,255,255,0.08) 60%, rgba(255,255,255,0.02));
+    border:2px solid rgba(255,255,255,0.45);
+    box-shadow: inset 0 2px 6px rgba(255,255,255,0.5), inset 0 -3px 8px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+  }
+
+  .btn-text{ flex:1; line-height:1.6; }
+  .btn-text small{
+    display:block;
+    font-size:0.82em;
+    font-weight:500;
+    opacity:0.9;
+    margin-top:3px;
+  }
+  .btn-arrow{
+    font-size:1.5rem;
+    opacity:0.85;
+    transition: transform .25s ease;
+  }
+  .menu-btn:hover .btn-arrow{ transform: translateX(-6px); }
+
+  /* رنگ‌بندی دکمه‌ها */
+  .c1{ --c1:#1e88e5; --c2:#0d47a1; --glow:rgba(33,150,243,0.6); }
+  .c2{ --c1:#e53935; --c2:#b71c1c; --glow:rgba(229,57,53,0.6); }
+  .c3{ --c1:#43a047; --c2:#1b5e20; --glow:rgba(67,160,71,0.6); }
+  .c4{ --c1:#8e24aa; --c2:#4a148c; --glow:rgba(142,36,170,0.6); }
+  .c5{ --c1:#fb8c00; --c2:#e65100; --glow:rgba(251,140,0,0.6); }
+  .c6{ --c1:#00897b; --c2:#004d40; --glow:rgba(0,137,123,0.6); }
+  .c7{ --c1:#d81b60; --c2:#880e4f; --glow:rgba(216,27,96,0.6); }
+  .c8{ --c1:#5e35b1; --c2:#311b92; --glow:rgba(94,53,177,0.6); }
+  .c9{ --c1:#00acc1; --c2:#006064; --glow:rgba(0,172,193,0.6); }
+  .c10{ --c1:#f4511e; --c2:#bf360c; --glow:rgba(244,81,30,0.6); }
+  .c11{ --c1:#3949ab; --c2:#1a237e; --glow:rgba(57,73,171,0.6); }
+  .c12{ --c1:#c0ca33; --c2:#827717; --glow:rgba(192,202,51,0.6); }
+  .c13{ --c1:#6d4c41; --c2:#3e2723; --glow:rgba(109,76,65,0.6); }
+
+  /* دکمه مرور تمام سوالات */
+  .review-btn{
+    --c1:#ffd700; --c2:#ff8f00; --glow:rgba(255,215,0,0.7);
+    color:#0b1026 !important;
+    font-weight:900;
+    margin-top:8px;
+    border:2px solid #fff3b0;
+  }
+  .review-btn .icon-circle{
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
+  }
+
+  /* ===== صفحه کارت ===== */
+  .flashcard-view{
+    position:relative;
+    z-index:2;
+    max-width:820px;
+    margin:0 auto;
+    padding:16px 16px 40px;
+    display:none;
+  }
+  .flashcard-view.active{ display:block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(15px);} to{opacity:1; transform:translateY(0);} }
+
+  .top-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .back-btn{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 22px;
+    border:none; border-radius:16px;
+    font-family:inherit; font-size:1.05rem; font-weight:800;
+    color:#fff; cursor:pointer;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0)),
+      linear-gradient(135deg,#455a64,#263238);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 10px 22px rgba(0,0,0,0.4),
+                inset 0 2px 4px rgba(255,255,255,0.35), 0 0 16px rgba(120,144,156,0.5);
+    border:2px solid rgba(255,255,255,0.25);
+    transition: transform .18s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .back-btn:hover{
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+    box-shadow: 0 9px 0 rgba(0,0,0,0.35), 0 16px 30px rgba(0,0,0,0.5),
+                inset 0 2px 4px rgba(255,255,255,0.45), 0 0 30px rgba(120,144,156,0.8);
+  }
+  .back-btn:active{ transform: translateY(2px); animation: shake .28s ease; }
+
+  .section-title-bar{
+    flex:1;
+    text-align:center;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    font-weight:800;
+    color:#ffd700;
+    text-shadow:0 0 12px rgba(255,215,0,0.5);
+  }
+
+  .progress-wrap{
+    width:100%;
+    height:14px;
+    background:rgba(255,255,255,0.12);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:18px;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+  }
+  .progress-bar{
+    height:100%;
+    width:0%;
+    border-radius:20px;
+    background: linear-gradient(90deg,#00e5ff,#ffd700,#ff4081,#00e5ff);
+    background-size:300% 100%;
+    animation: progressFlow 3s linear infinite;
+    transition: width .45s ease;
+    box-shadow:0 0 14px rgba(255,215,0,0.7);
+  }
+  @keyframes progressFlow{
+    0%{ background-position:0% 50%; }
+    100%{ background-position:300% 50%; }
+  }
+
+  .counter{
+    text-align:center;
+    font-size:1.05rem;
+    font-weight:700;
+    color:#9fd0ff;
+    margin-bottom:14px;
+  }
+
+  /* کارت چرخشی */
+  .card-scene{
+    perspective:1600px;
+    width:100%;
+    min-height:360px;
+    margin-bottom:22px;
+  }
+  .card-inner{
+    position:relative;
+    width:100%;
+    min-height:360px;
+    transform-style:preserve-3d;
+    transition: transform .75s cubic-bezier(.4,.2,.2,1);
+  }
+  .card-inner.flipped{ transform: rotateY(180deg); }
+
+  .card-face{
+    position:absolute;
+    inset:0;
+    min-height:360px;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:26px;
+    padding:30px 26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:18px;
+    overflow:auto;
+  }
+
+  .card-front{
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,215,0,0.18), transparent 55%),
+      linear-gradient(145deg,#1a2456,#0d1330);
+    border:3px solid rgba(255,215,0,0.55);
+    box-shadow:
+      0 20px 45px rgba(0,0,0,0.6),
+      inset 0 0 40px rgba(255,215,0,0.08),
+      0 0 30px rgba(255,215,0,0.25);
+  }
+  .card-back{
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(circle at 80% 15%, rgba(0,229,255,0.18), transparent 55%),
+      linear-gradient(145deg,#123a2e,#0a1f1a);
+    border:3px solid rgba(0,229,255,0.55);
+    box-shadow:
+      0 20px 45px rgba(0,0,0,0.6),
+      inset 0 0 40px rgba(0,229,255,0.08),
+      0 0 30px rgba(0,229,255,0.25);
+  }
+
+  .card-label{
+    font-size:0.95rem;
+    font-weight:800;
+    letter-spacing:1px;
+    padding:6px 20px;
+    border-radius:30px;
+    background:rgba(255,215,0,0.15);
+    border:1px solid rgba(255,215,0,0.5);
+    color:#ffd700;
+  }
+  .card-back .card-label{
+    background:rgba(0,229,255,0.12);
+    border-color:rgba(0,229,255,0.5);
+    color:#4dd0e1;
+  }
+
+  .card-question{
+    font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+    font-weight:700;
+    line-height:2;
+    color:#fff;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
+  }
+  .card-answer{
+    font-size: clamp(1.08rem, 2.6vw, 1.35rem);
+    font-weight:600;
+    line-height:2.1;
+    color:#e8fff8;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
+    white-space:pre-line;
+  }
+
+  .tap-hint{
+    margin-top:6px;
+    padding:12px 26px;
+    border-radius:40px;
+    font-size:1rem;
+    font-weight:800;
+    color:#0b1026;
+    background: linear-gradient(135deg,#ffd700,#ffe98a,#ffb300);
+    box-shadow:0 6px 18px rgba(255,215,0,0.45), inset 0 1px 0 rgba(255,255,255,0.7);
+    animation: pulseHint 1.8s ease-in-out infinite;
+    cursor:pointer;
+    border:none;
+    font-family:inherit;
+  }
+  @keyframes pulseHint{
+    0%,100%{ transform:scale(1); box-shadow:0 6px 18px rgba(255,215,0,0.45); }
+    50%{ transform:scale(1.06); box-shadow:0 8px 28px rgba(255,215,0,0.85); }
+  }
+
+  /* ناوبری سوال */
+  .nav-buttons{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .nav-btn{
+    flex:1;
+    min-width:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 20px;
+    border:none;
+    border-radius:18px;
+    font-family:inherit;
+    font-size:1.05rem;
+    font-weight:800;
+    color:#fff;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .prev-btn{
+    background:
+      linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0)),
+      linear-gradient(135deg,#7b1fa2,#4a148c);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 10px 22px rgba(0,0,0,0.45),
+                inset 0 2px 4px rgba(255,255,255,0.35), 0 0 18px rgba(123,31,162,0.6);
+    border:2px solid rgba(255,255,255,0.25);
+  }
+  .next-btn{
+    background:
+      linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0)),
+      linear-gradient(135deg,#1e88e5,#0d47a1);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 10px 22px rgba(0,0,0,0.45),
+                inset 0 2px 4px rgba(255,255,255,0.35), 0 0 18px rgba(30,136,229,0.6);
+    border:2px solid rgba(255,255,255,0.25);
+  }
+  .nav-btn:hover{
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.15);
+  }
+  .nav-btn:active{
+    transform: translateY(2px) scale(0.98);
+    animation: shake .28s ease;
+  }
+  .nav-btn:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+    filter:grayscale(0.6);
+    transform:none;
+  }
+
+  @media (max-width:600px){
+    .menu-btn{ padding:15px 14px; gap:12px; }
+    .icon-circle{ width:50px; height:50px; font-size:26px; }
+    .card-face{ padding:24px 16px; }
+    .card-scene, .card-inner, .card-face{ min-height:340px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ذرات نورانی -->
+<div class="particles" id="particles"></div>
+
+<header>
+  <img src="https://raw.githubusercontent.com/zhm900259-svg/Flashcards/main/Logo052%20.png" alt="لوگو" class="logo">
+  <h1 class="main-title">چالش کارت دین و زندگی پایه دهم مشترک</h1>
+  <div class="lesson-name">درس دهم : یاری از دویار عزیز</div>
+  <div class="teacher">تهیه و تنظیم کننده : زهره دلفان استان لرستان</div>
+</header>
+
+<!-- منوی بخش‌ها -->
+<div class="menu" id="menu">
+  <button class="menu-btn c1" data-set="s1">
+    <span class="icon-circle">📖</span>
+    <span class="btn-text">۱ - تدبر در آیات قرآن و حدیث<small>۹ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c2" data-set="s2">
+    <span class="icon-circle">✔️</span>
+    <span class="btn-text">۲ - درستی یا نادرستی گزاره‌ها<small>۴ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c3" data-set="s3">
+    <span class="icon-circle">🎯</span>
+    <span class="btn-text">۳ - گزینه صحیح را انتخاب کنید<small>۵ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c4" data-set="s4">
+    <span class="icon-circle">🔗</span>
+    <span class="btn-text">۴ - ارتباط مفاهیم را کشف کنید<small>۴ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c5" data-set="s5">
+    <span class="icon-circle">📝</span>
+    <span class="btn-text">۵ - اصطلاحات را تعریف کنید<small>۵ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c6" data-set="s6">
+    <span class="icon-circle">📚</span>
+    <span class="btn-text">۶ - درک مطلب<small>۲ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c7" data-set="s7">
+    <span class="icon-circle">❓</span>
+    <span class="btn-text">۷ - پاسخ کوتاه<small>۱۷ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c8" data-set="s8">
+    <span class="icon-circle">💬</span>
+    <span class="btn-text">۸ - پاسخ تشریحی<small>۱۵ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn c9" data-set="s9">
+    <span class="icon-circle">💡</span>
+    <span class="btn-text">۹ - اندیشه و تحقیق<small>۴ سوال</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+
+  <button class="menu-btn review-btn" data-set="all">
+    <span class="icon-circle">🔁</span>
+    <span class="btn-text">مرور تمام سوالات<small>همه بخش‌ها به ترتیب</small></span>
+    <span class="btn-arrow">◀</span>
+  </button>
+</div>
+
+<!-- نمای کارت -->
+<div class="flashcard-view" id="flashcardView">
+  <div class="top-bar">
+    <button class="back-btn" id="backBtn">⏮ بازگشت به منو</button>
+    <div class="section-title-bar" id="sectionTitle"></div>
+    <div style="width:150px"></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="counter" id="counter"></div>
+
+  <div class="card-scene">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-label">سوال</div>
+        <div class="card-question" id="questionText"></div>
+        <button class="tap-hint" id="tapHint">👆 برای دیدن پاسخ ضربه بزنید</button>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">پاسخ</div>
+        <div class="card-answer" id="answerText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn prev-btn" id="prevBtn">▶ سوال قبلی</button>
+    <button class="nav-btn next-btn" id="nextBtn">سوال بعدی ◀</button>
+  </div>
+</div>
+
+<script>
+/* ================== داده‌های سوالات ================== */
+const data = {
+  s1: {
+    title: "۱ - تدبر در آیات قرآن و حدیث",
+    questions: [
+      { q: "براساس آیه ۳۷ سوره ابراهیم، هدف اصلی حضرت ابراهیم(ع) از سکنا دادن همسر و فرزندش در کنار خانه کعبه و سرزمین بی‌آب و علف مکه چه بود؟",
+        a: "تا آنان نماز را برپا بدارند، و آن سرزمین به کانون توحید تبدیل شود." },
+      { q: "طبق آیه ۴۵ سوره عنکبوت، نماز انسان را از چه اموری باز می‌دارد؟",
+        a: "نماز از کار زشت و ناپسند نهی می‌کند و قطعاً یاد خدا بالاتر است." },
+      { q: "از نظر امام صادق(ع)، نشانه قبولی نماز چیست؟",
+        a: "«هرکس می‌خواهد بداند آیا نمازش پذیرفته شده یا نه، باید ببیند که نماز او را از گناه و زشتی باز داشته است یا نه. به هر مقدار که نمازش سبب دوری او از گناه و منکر شود، این نماز قبول شده است.»" },
+      { q: "طبق آیات ۳۷ تا ۴۰ سوره ابراهیم، چرا خداوند مأموریت رفتن به حجاز را در آن سن پیری به حضرت ابراهیم سپرد؟ ایشان دارای چه ویژگی‌هایی بود؟",
+        a: "دارای ایمان راسخ، تسلیم و اطاعت محض در برابر فرمان الهی، توکل کامل، صبر و استقامت، اخلاص و اراده استوار بود و از آزمایش‌های سخت الهی سربلند بیرون آمده بود؛ از این رو شایستگی و توان انجام چنین مأموریت بزرگی را داشت." },
+      { q: "در آیات ۳۷ تا ۴۰ سوره ابراهیم، حضرت ابراهیم در مناجات خود با خدا، بعد از بنای کعبه، از یک عبادت، دو بار نام می‌برد؛ آن عبادت چیست؟",
+        a: "برپاداشتن نماز" },
+      { q: "براساس آیات ۹۰ و ۹۱ سوره مائده، شیطان با شراب و قمار چه هدفی را در میان انسان‌ها دنبال می‌کند؟",
+        a: "شیطان می‌خواهد با شراب و قمار بین شما دشمنی و کینه ایجاد کند و شما را از یاد خدا دور سازد و از نماز باز دارد." },
+      { q: "براساس آیه ۱۸۳ سوره بقره، هدف اصلی از روزه‌داری چیست؟",
+        a: "دست یافتن به تقوا یعنی تقویت اراده و خویشتن‌داری در برابر هوای نفس و گناهان." },
+      { q: "خداوند در آیه ۱۸۵ بعد از بیان دستورات و احکام روزه، علت انعطاف در این احکام را چه چیزی معرفی می‌کند؟",
+        a: "اراده خداوند بر آسانی و راحتی بندگان." }
+    ]
+  },
+
+  s2: {
+    title: "۲ - درستی یا نادرستی گزاره‌ها",
+    questions: [
+      { q: "روزه‌دار نباید غبار غلیظ و دود سیگار و تنباکو و مانند آنها را به حلقش برساند. (ص / غ)",
+        a: "درست (ص) ✔️" },
+      { q: "اگر مسافری بخواهد ده روز یا بیشتر در محلی که سفر کرده بماند، باید نمازش را کامل بخواند و روزه‌اش را هم بگیرد. (ص / غ)",
+        a: "درست (ص) ✔️" },
+      { q: "در کفاره روزه عمدی ماه رمضان لازم است تمام ۶۰ روز پشت سر هم گرفته شود. (ص / غ)",
+        a: "غلط (غ) ❌ — ۳۱ روز آن باید پشت سر هم باشد." },
+      { q: "نوشیدن شراب اگر به مقدار کم باشد اشکالی ندارد و تنها مقدار زیاد آن حرام است. (ص / غ)",
+        a: "غلط (غ) ❌ — هر مقدار شراب حرام و نجس است." }
+    ]
+  },
+
+  s3: {
+    title: "۳ - گزینه صحیح را انتخاب کنید",
+    questions: [
+      { q: "کدام‌یک از موارد زیر از مبطلات روزه محسوب نمی‌شود؟\nالف) فروبردن تمام سر در آب\nب) رساندن غبار غلیظ به حلق\nج) سهواً چیزی خوردن و آشامیدن\nد) دروغ بستن بر خدا و پیامبر(ص)",
+        a: "گزینه صحیح: ج) سهواً چیزی خوردن و آشامیدن ✅" },
+      { q: "«تکبیر» در نماز، چه نتیجه‌ای در روحیه نمازگزار دارد؟\nالف) توجه به عظمت خداوند هنگام گفتن\nب) از بی‌نظمی در زندگی رها می‌شود\nج) قدرت‌های دیگر در نظرش کوچک می‌شوند و به آنان توجه نمی‌کند\nد) آلودگی‌های ظاهری او کاهش می‌یابد",
+        a: "گزینه صحیح: ج) قدرت‌های دیگر در نظرش کوچک می‌شوند و به آنان توجه نمی‌کند ✅" },
+      { q: "بر اساس آیه ۱۸۵ سوره بقره، خداوند علت انعطاف در احکام روزه مانند معافیت بیمار و مسافر را چه چیزی معرفی می‌کند؟\nالف) آسانی خواستن برای بندگان و نخواستن دشواری\nب) کاهش تعداد روزهای ماه رمضان\nج) تشویق مردم به مسافرت\nد) دادن فدیه به نیازمندان",
+        a: "گزینه صحیح: الف) آسانی خواستن برای بندگان و نخواستن دشواری ✅" },
+      { q: "اگر کسی به قصد ستم به مظلوم یا همکاری با یک ظالم به سفری بیش از ۸ فرسخ برود، تکلیف نماز و روزه او چیست؟\nالف) نماز را شکسته می‌خواند و روزه می‌گیرد\nب) نماز را کامل می‌خواند و نباید روزه بگیرد\nج) باید روزه‌اش را بگیرد و نمازش را کامل بخواند\nد) اختیار دارد که روزه بگیرد یا نگیرد",
+        a: "گزینه صحیح: ج) باید روزه‌اش را بگیرد و نمازش را کامل بخواند ✅" },
+      { q: "حضرت ابراهیم(ع) با همکاری چه کسی خانه کعبه را بازسازی کرد؟\nالف) حضرت یعقوب(ع)\nب) حضرت اسحاق(ع)\nج) حضرت اسماعیل(ع)\nد) حضرت هاجر(س)",
+        a: "گزینه صحیح: ج) حضرت اسماعیل(ع) ✅" }
+    ]
+  },
+
+  s4: {
+    title: "۴ - ارتباط مفاهیم را کشف کنید",
+    questions: [
+      { q: "الف) بی‌نظمی را از زندگی دور می‌کند.\nمفهوم متناسب با کدام مورد است؟\n۱- انجام به موقع نماز\n۲- شرط غصبی نبودن لباس و مکان نمازگزار\n۳- توجه به عظمت خدا در رکوع و سجود\n۴- گفتن صادقانه «اهدناالصراط المستقیم»",
+        a: "مفهوم الف با شماره ۱ (انجام به موقع نماز) ارتباط دارد. ✅" },
+      { q: "ب) عدم تمایل به کسب درآمد از راه‌های حرام.\nمفهوم متناسب با کدام مورد است؟\n۱- انجام به موقع نماز\n۲- شرط غصبی نبودن لباس و مکان نمازگزار\n۳- توجه به عظمت خدا در رکوع و سجود\n۴- گفتن صادقانه «اهدناالصراط المستقیم»",
+        a: "مفهوم ب با شماره ۲ (شرط غصبی نبودن لباس و مکان نمازگزار) ارتباط دارد. ✅" },
+      { q: "ج) عدم خضوع و خشوع در مقابل مستکبران.\nمفهوم متناسب با کدام مورد است؟\n۱- انجام به موقع نماز\n۲- شرط غصبی نبودن لباس و مکان نمازگزار\n۳- توجه به عظمت خدا در رکوع و سجود\n۴- گفتن صادقانه «اهدناالصراط المستقیم»",
+        a: "مفهوم ج با شماره ۳ (توجه به عظمت خدا در رکوع و سجود) ارتباط دارد. ✅" },
+      { q: "د) دل نبستن به راه‌های انحرافی.\nمفهوم متناسب با کدام مورد است؟\n۱- انجام به موقع نماز\n۲- شرط غصبی نبودن لباس و مکان نمازگزار\n۳- توجه به عظمت خدا در رکوع و سجود\n۴- گفتن صادقانه «اهدناالصراط المستقیم»",
+        a: "مفهوم د با شماره ۴ (گفتن صادقانه «اهدناالصراط المستقیم») ارتباط دارد. ✅" }
+    ]
+  },
+
+  s5: {
+    title: "۵ - اصطلاحات را تعریف کنید",
+    questions: [
+      { q: "اصطلاح «تقوا» را تعریف کنید.",
+        a: "تقوا به معنای نگهداری و حفاظت است." },
+      { q: "اصطلاح «انسان باتقوا» را تعریف کنید.",
+        a: "انسان با تقوا خودنگهدار است و می‌تواند خود را از گناه حفظ کند؛ یعنی بر خودش مسلط است و زمام و لجام نفس خود را در اختیار دارد و نمی‌گذارد نفس با سرکشی خود، او را در دره‌های هولناک گناه بیندازد یا از رسیدن به حقیقت بازدارد." },
+      { q: "اصطلاح «روزه» را تعریف کنید.",
+        a: "روزه نمونه کامل تمرین خودنگهداری و صبر و پایداری در برابر خواهش‌های دل است." },
+      { q: "اصطلاح «یک مد طعام» را تعریف کنید.",
+        a: "طعامی که به عنوان کفاره به فقیر داده می‌شود، تقریباً برابر با ۷۵۰ گرم گندم و جو است." },
+      { q: "اصطلاح «بیت الله الحرام» را تعریف کنید.",
+        a: "نامی که برای خانه کعبه به کار رفته است و به معنی خانه محترم خداوند است." }
+    ]
+  },
+
+  s6: {
+    title: "۶ - درک مطلب",
+    questions: [
+      { q: "علی در ماه مبارک رمضان قصد داشت برای شرکت در یک همایش علمی به شهر دیگری سفر کند. فاصله شهر محل سکونت او تا مقصد ۲۵ کیلومتر بود و پس از پایان همایش قصد داشت شش روز در آن شهر بماند. سفر او با هدفی مشروع و برای انجام کار علمی بود.\nالف) با توجه به مسافت سفر و مدت اقامت علی، آیا او باید روزه بگیرد و نمازش را کامل بخواند؟ چرا؟",
+        a: "خیر، چون مسافت سفر از حد مقرر (۵/۲۲ کیلومتر) بیشتر است و چون قصد اقامت کمتر از ده روز دارد، بنابراین نمازش شکسته است و نباید روزه بگیرد." },
+      { q: "ب) اگر هدف علی از این سفر، انجام کار حرام بود، آیا می‌توانست از حکم نماز شکسته و افطار روزه استفاده کند؟",
+        a: "خیر. کسی که سفرش برای انجام کار حرام باشد، باید نمازش را کامل بخواند و روزه‌اش را نیز بگیرد." }
+    ]
+  },
+
+  s7: {
+    title: "۷ - پاسخ کوتاه",
+    questions: [
+      { q: "حضرت ابراهیم در چه زمانی و در کجا به دنیا آمد؟",
+        a: "حدود چهار هزار سال پیش در سرزمین بابل (در کنار رود دجله و فرات) به دنیا آمد." },
+      { q: "نام پادشاه روزگار حضرت ابراهیم(ع) چه بود و چه ادعایی داشت؟",
+        a: "پادشاه آن سرزمین «نمرود» نام داشت و خود را نگهبان و پشتیبان بت‌ها و خدای خدایان معرفی می‌کرد." },
+      { q: "منظور از «برپاداشتن نماز» چیست؟",
+        a: "نماز را به درستی، با توجه و رعایت آداب آن انجام دادن و در زندگی به آن پایبند بودن." },
+      { q: "چه چیزی موجب می‌شود انسان در زندگی از گناه دوری کند؟",
+        a: "زنده نگه داشتن یاد خدا و توجه به حضور و نظارت او." },
+      { q: "رابطه ارتکاب جرم و ترک نماز را در بین مجرمان جامعه بیان کنید؟",
+        a: "مجرمان جامعه، هر قدر که جرمشان سنگین‌تر می‌شود و خلافکاری آنها افزایش می‌یابد، توجه آنها به نماز کمتر می‌شود و بسیاری از آنها نماز را به طور کلی ترک کرده‌اند." },
+      { q: "اگر نماز، بعضی از افراد را از گناه و زشتی باز ندارد، نشانه چیست؟",
+        a: "معلوم می‌شود که عیب و نقصی در نماز خواندن آنها هست که باید آن عیب و نقص را بیابند و برطرف نمایند." },
+      { q: "حکم کلی اسلام درباره پاکی و نجاست اشیاء چیست؟",
+        a: "همه چیز پاک است، مگر ۱۱ چیز که می‌توانند چیزهای دیگر را نجس کنند." },
+      { q: "برخی از نجاسات را نام ببرید (۸ مورد).",
+        a: "۱- خون انسان و هر حیوانی که خون جهنده دارد\n۲- ادرار و مدفوع انسان و حیوان‌های حرام‌گوشتی که خون جهنده دارند مانند گربه، سگ، موش\n۳- مردار انسان و هر حیوانی که خون جهنده دارد\n۴- سگ و خوک، زنده و مرده، نجس است\n۵- کافر (یعنی کسی که به خدای یگانه اعتقاد ندارد)\n۶- شراب و هر مایع مستی‌آور، نجس است." },
+      { q: "«حیوان دارای خون جهنده» به چه حیوانی گفته می‌شود؟",
+        a: "حیوانی که اگر رگ آن را ببرند، خون آن جستن کند." },
+      { q: "مهم‌ترین ویژگی اسوه چیست؟",
+        a: "آن است که اگر پیروان خود را به کاری فرا می‌خواند، خودش مقدم بر دیگران و کامل‌تر از دیگران آن کار را انجام می‌دهد." },
+      { q: "مقصود امام علی(ع) از مثال زدن دو سوارکار که یکی به هلاکت می‌رسد و دیگری به سلامت راه را می‌پیماید، چیست؟",
+        a: "امیرالمؤمنان به ما می‌فهماند که آن لجام‌گسیختگی نتیجه بی‌تقوایی است و مطیع و تسلیم دستور خدا بودن، ثمره تقوا و پرواداری می‌باشد." },
+      { q: "بنا به فرموده قرآن، چه کسی می‌تواند از راهنمایی دیگران بهره‌مند شود و سخن حق را بپذیرد؟",
+        a: "کسی که مقداری از تقوا را داشته باشد و بتواند خود را از لجبازی و خودخواهی حفظ کند." },
+      { q: "چه عملی می‌تواند «تقوا» و «خودنگهداری» را در انسان تقویت و تثبیت کند؟",
+        a: "عمل روزه." },
+      { q: "روزه‌داری نمونه کامل تمرین خودنگهداری و صبر و پایداری در برابر خواهش‌های دل چیست؟",
+        a: "روزه‌داری نمونه کامل تمرین خودنگهداری و صبر و پایداری در برابر خواهش‌های دل است." },
+      { q: "شش مورد از مبطلات روزه (اموری که روزه را باطل می‌کنند) را نام ببرید.",
+        a: "خوردن و آشامیدن، دروغ بستن بر خدا و پیامبر و جانشینان پیامبر، رساندن غبار غلیظ به حلق، فرو بردن تمام سر در آب، خودارضایی، باقی ماندن بر جنابت تا اذان صبح." },
+      { q: "چه کسانی نباید روزه بگیرند؟",
+        a: "بیماران (کسانی که روزه برای سلامتی‌شان ضرر دارد) و مسافران." },
+      { q: "افرادی که در ماه رمضان نباید روزه بگیرند، بعد از ماه مبارک چه وظیفه‌ای بر عهده دارند؟",
+        a: "باید پس از ماه رمضان، پس از بهبودی از بیماری یا بازگشت از سفر، به همان تعداد روزهایی که روزه نگرفته‌اند، قضای روزه‌ی خود را در روزهای دیگر به جا آورند." },
+      { q: "اگر روزه‌دار سهواً چیزی بخورد یا بیاشامد، روزه‌اش صحیح است یا باطل؟",
+        a: "صحیح است." },
+      { q: "اگر روزه‌دار، چیزی را که لای دندانش مانده عمداً فرو ببرد، روزه‌اش صحیح است یا باطل؟",
+        a: "باطل می‌شود." },
+      { q: "آیا استفراغ روزه را باطل می‌کند؟",
+        a: "استفراغ روزه را باطل نمی‌کند، مگر اینکه عمدی باشد (خودش را وادار به استفراغ کند)." },
+      { q: "مسافت شرعی برای شکسته شدن نماز و نگرفتن روزه مسافر چقدر است؟",
+        a: "بیش از ۴ فرسخ در رفت یا بیش از ۸ فرسخ در مجموع رفت و برگشت است." }
+    ]
+  },
+
+  s8: {
+    title: "۸ - پاسخ تشریحی",
+    questions: [
+      { q: "حضرت ابراهیم(ع) به فرمان خدا چه کسانی را در سرزمین مکه سکنا داد و خانه کعبه را با همکاری چه کسی دوباره بنا کرد؟",
+        a: "به فرمان خدا، همراه با همسرش هاجر و نوزادش اسماعیل رهسپار سرزمین حجاز و منطقه‌ای سوزان و خشک و بدون آب شد که آن را «مکه» می‌نامیدند. او در زمانی که فرزندش اسماعیل جوانی برومند شده بود، خانه کعبه را با همکاری فرزندش دوباره بنا کرد و آن را «بیت‌الله الحرام» یعنی خانه مورد احترام خدا نامید." },
+      { q: "نماز چگونه انسان را از گناه باز می‌دارد؟",
+        a: "انسانی که پنج بار در طول روز نماز به پا می‌دارد، یاد خدا را در دل خود زنده می‌کند و حضور او را در جای جای زندگی استمرار می‌بخشد. توجه به حضور خدا در زندگی و نظارت او بر اعمال، موجب می‌شود تا انسان از گناه دوری کند." },
+      { q: "چرا برخی افراد با وجود اینکه نماز می‌خوانند، تأثیر بازدارندگی آن را کمتر در خود مشاهده می‌کنند؟",
+        a: "تأثیر نماز به میزان دقت و توجه ما به نماز و پیوستگی و تداوم آن در طول زندگی بستگی دارد. نمی‌توان انتظار داشت خواندن چند رکعت نماز شتاب‌زده و بدون رعایت آداب، تأثیر چندانی در ما داشته باشد." },
+      { q: "به اختصار بیان کنید که حضرت ابراهیم(ع) چگونه با نمرود و ادعای او مبارزه کرد؟",
+        a: "حضرت ابراهیم که هوشی سرشار و فکری روشن داشت، در همان آغاز نوجوانی به مبارزه با بت‌پرستی برخاست. در جوانی بت‌های بتکده را شکست و نمرود فرمان داد تا او را در آتش بیندازند و بسوزانند. خداوند حضرت ابراهیم را از آتش نجات داد و جان او را حفظ کرد. ابراهیم از سرزمین بابل بیرون آمد و به سوی سرزمین‌های دیگر مهاجرت کرد، تا به فلسطین رسید." },
+      { q: "حضرت ابراهیم برای ذریه و نسل‌های بعد از خود از خداوند چه درخواستی کرد؟",
+        a: "از بت‌پرستی و شرک دور بمانند، از برپادارندگان نماز باشند، دل‌های مردم به سوی آنان متمایل باشد، از ثمرات و محصولات به آنان روزی دهد تا شکرگزار باشند. خداوند دعای او را بپذیرد و او، پدر و مادرش و همه مؤمنان را در روز قیامت بیامرزد." },
+      { q: "چه تفاوتی میان «خواندن نماز» و «برپا داشتن نماز» وجود دارد که حضرت ابراهیم(ع) برپاداشتن نماز را از خداوند تقاضا می‌کند؟",
+        a: "«خواندن نماز» ممکن است تنها به انجام ظاهر و خواندن الفاظ نماز محدود شود؛ اما «برپاداشتن نماز» معنای عمیق‌تری دارد و به معنای خواندن نماز با حضور قلب، خشوع، دقت و در اول وقت، و همچنین ترویج و زنده نگه داشتن نماز در خانواده و جامعه است، به گونه‌ای که آثار تربیتی آن در اخلاق و رفتار انسان آشکار شود." },
+      { q: "رسول خدا(ص) در نماز و روزه، ویژگی «اسوه بودن» را چگونه نشان دادند؟",
+        a: "ایشان اگر ما را به نماز دعوت کرده، خودش علاوه بر نمازهای روزانه، بخش قابل توجهی از شب را بیدار می‌ماند و نماز شب را اقامه می‌کرد. نماز شب بر آن حضرت واجب بود و ایشان هر شب از خواب برمی‌خاست و حدود نصفی از شب را تا اذان صبح عبادت می‌کرد. در انجام روزه نیز ایشان علاوه بر روزه ماه رمضان، بیشتر روزهای ماه رجب و ماه شعبان را نیز روزه‌دار بود و برخی از روزهای هفته را نیز در طول سال روزه می‌گرفت." },
+      { q: "روزه چگونه قدرت «تقوا» و «خودنگهداری» را در انسان تقویت می‌کند؟",
+        a: "انسان روزه‌دار، خود را در مقابل چیزهایی حفظ می‌کند که به طور معمول برای او مباح بوده و از آن چیزها استفاده می‌کرده است. اما خدا که با نفس ما آشناست، در یک تمرین موسمی سالیانه، ما را از خوردن و آشامیدن در طول روز منع می‌کند تا ما بتوانیم با نفس خود آشنا شویم و خودنگهداری و صبر را تمرین کنیم، تا آنگاه که در برابر گناهان قرار می‌گیریم، بتوانیم از خود استقامت و پایداری نشان داده و در برابر گناه بایستیم، تسلیم نشویم و زیر بار ذلت گناه نرویم." },
+      { q: "حضرت علی(ع) افراد با تقوا و بی‌تقوا را به چه کسانی تشبیه کرده‌اند؟",
+        a: "«انسان‌های بی‌تقوا مانند سوارکارانی هستند که بر اسب‌های چموش و سرکشی سوار شده‌اند که افسار را پاره کرده و اختیار را از دست سوارکار گرفته‌اند؛ به بالا و پایین می‌پرند و عاقبت، سوارکار را در آتش می‌افکنند. اما آدم‌های باتقوا، مانند سوارکارانی هستند که بر اسب‌های رام و نجیب سوار شده‌اند و افسار اسب را در اختیار دارند و راه می‌پیمایند تا اینکه وارد بهشت شوند.»" },
+      { q: "مقصود پیامبر گرامی از این سخن «چه بسا روزه‌داری که جز گرسنگی و تشنگی چیزی نصیب او نمی‌شود» چیست؟",
+        a: "مقصود آن است که روزه‌داری واقعی، تنها نخوردن و نیاشامیدن نیست؛ بلکه تمام اعضای بدن انسان (چشم، گوش، زبان و ...) باید روزه باشند و از گناه دوری کنند. اگر کسی فقط گرسنگی و تشنگی بکشد ولی گناهان را ترک نکند، بهره واقعی روزه را نبرده است." },
+      { q: "اگر کسی غسل بر او واجب باشد و تا اذان صبح غسل نکند، روزه‌اش در صورت عمد و در صورت سهل‌انگاری تا تنگی وقت چه حکمی دارد؟",
+        a: "کسی که غسل بر او واجب است، اگر عمداً تا اذان صبح غسل نکند، نمی‌تواند روزه بگیرد و روزه‌اش صحیح نیست. البته اگر سهل‌انگاری کند و غسل نکند تا وقت تنگ شود، می‌تواند با تیمم روزه بگیرد و روزه‌اش صحیح است؛ اما به دلیل غسل نکردن، معصیت کرده است." },
+      { q: "وظیفه کسی که روزه ماه رمضان را عمداً نگیرد، چیست؟",
+        a: "باید هم قضای آن را به جا آورد و هم کفاره بدهد؛ یعنی برای هر روز، دو ماه روزه بگیرد که ۳۱ روز آن باید پشت سر هم باشد، یا به شصت فقیر طعام بدهد، به هر فقیر یک مد (یعنی تقریباً ۷۵۰ گرم)." },
+      { q: "وظیفه کسی که به علت عذری مانند بیماری نتواند روزه بگیرد و بعد از ماه رمضان عذر او برطرف شود و تا رمضان آینده عمداً قضای روزه را نگیرد، چیست؟",
+        a: "باید هم روزه را قضا کند و هم برای هر روز یک مد (تقریباً ۷۵۰ گرم) گندم یا جو و مانند آن به فقیر بدهد." },
+      { q: "مسافری که به سفر می‌رود، با داشتن چه شرایطی باید نمازش را شکسته بخواند و نباید روزه بگیرد؟",
+        a: "الف) رفتن او بیشتر از ۴ فرسخ شرعی (حدود ۲۲/۵ کیلومتر) یا مجموعه رفت و برگشت او بیشتر از ۸ فرسخ باشد.\nب) بخواهد کمتر از ده روز در جایی که سفر کرده بماند. پس کسی که می‌خواهد ده روز و بیشتر در محلی که سفر کرده بماند، باید نمازش را کامل بخواند و روزه‌اش را هم بگیرد.\nج) برای انجام کار حرام سفر نکرده باشد؛ مثلاً اگر به قصد ستم به مظلوم یا همکاری با یک ظالم در ظلم او سفر کند، باید روزه‌اش را بگیرد و نمازش را کامل بخواند. اگر فرزند، در عین اینکه پدر و مادر او را نهی کرده‌اند، به سفری برود که آن سفر بر او واجب نبوده است، باید نماز را تمام بخواند و روزه‌اش را بگیرد." }
+    ]
+  },
+
+  s9: {
+    title: "۹ - اندیشه و تحقیق",
+    questions: [
+      { q: "اگر مسافر پیش از ظهر به وطنش یا به جایی که می‌خواهد ده روز در آنجا بماند برسد، در چه صورتی باید روزه بگیرد و در چه صورتی نباید روزه بگیرد؟",
+        a: "اگر کاری که روزه را باطل می‌کند (مثل خوردن و آشامیدن) انجام نداده باشد، باید نیت کند و روزه بگیرد. اما اگر کاری که روزه را باطل می‌کند انجام داده باشد، روزه آن روز باطل است و بعداً باید قضای آن را به جا آورد." },
+      { q: "اگر مسافری که صبح حرکت کرده است، بعدازظهر به وطن یا به جایی که می‌خواهد ده روز بماند برسد، وظیفه‌اش چیست؟",
+        a: "چون بخشی از روز را در سفر بوده و بعدازظهر رسیده است، روزه‌اش باطل است؛ نمی‌تواند روزه بگیرد و باید بعداً قضای آن را به جا آورد." },
+      { q: "اگر کسی که روزه است، بعدازظهر مسافرت کند، وظیفه‌اش نسبت به روزه آن روز چیست؟",
+        a: "روزه‌اش صحیح است و باید آن را تمام کند؛ چون ظهر در وطن بوده است." },
+      { q: "اگر کسی که روزه گرفته، پیش از ظهر مسافرت کند و بخواهد به بیش از چهار فرسخ برود، وظیفه‌اش چیست؟",
+        a: "روزه‌اش باطل می‌شود. البته باید صبر کند تا از حد ترخص (جایی که صدای اذان شهر شنیده نمی‌شود) بگذرد و بعد افطار کند و باید بعداً قضای آن را به جا آورد." }
+    ]
+  }
+};
+
+/* ================== ذرات نورانی ================== */
+(function createParticles(){
+  const container = document.getElementById('particles');
+  const count = 45;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (Math.random()*18 + 12) + 's';
+    p.style.animationDelay = (Math.random()*20) + 's';
+    p.style.opacity = Math.random()*0.5 + 0.2;
+    container.appendChild(p);
+  }
+})();
+
+/* ================== صدای دکمه‌ها ================== */
+let audioCtx = null;
+function playClickSound(type='click'){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if(type === 'flip'){
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.18);
+    } else if(type === 'next'){
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(660, audioCtx.currentTime + 0.07);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    } else if(type === 'prev'){
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.07);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    } else {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.06);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.12);
+    }
+  }catch(e){ /* بی‌صدا */ }
+}
+
+/* ================== منطق فلش کارت ================== */
+const menuEl = document.getElementById('menu');
+const viewEl = document.getElementById('flashcardView');
+const sectionTitleEl = document.getElementById('sectionTitle');
+const questionTextEl = document.getElementById('questionText');
+const answerTextEl = document.getElementById('answerText');
+const cardInnerEl = document.getElementById('cardInner');
+const progressBarEl = document.getElementById('progressBar');
+const counterEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const backBtn = document.getElementById('backBtn');
+const tapHint = document.getElementById('tapHint');
+
+let currentList = [];
+let currentIndex = 0;
+let currentTitle = '';
+
+function showSection(setKey, titleOverride){
+  if(setKey === 'all'){
+    currentList = [];
+    const order = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+    order.forEach(k=>{
+      data[k].questions.forEach(item=>{
+        currentList.push({ ...item, section: data[k].title });
+      });
+    });
+    currentTitle = 'مرور تمام سوالات';
+  } else {
+    currentList = data[setKey].questions;
+    currentTitle = titleOverride || data[setKey].title;
+  }
+  currentIndex = 0;
+  sectionTitleEl.textContent = currentTitle;
+  menuEl.style.display = 'none';
+  viewEl.classList.add('active');
+  renderCard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCard(){
+  cardInnerEl.classList.remove('flipped');
+  const item = currentList[currentIndex];
+  questionTextEl.textContent = item.q;
+  answerTextEl.textContent = item.a;
+
+  const total = currentList.length;
+  const num = currentIndex + 1;
+  counterEl.textContent = `سوال ${toPersian(num)} از ${toPersian(total)}`;
+  progressBarEl.style.width = ((num / total) * 100) + '%';
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.disabled = currentIndex === total - 1;
+}
+
+function toPersian(n){
+  const digits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).replace(/\d/g, d => digits[d]);
+}
+
+function flipCard(){
+  cardInnerEl.classList.toggle('flipped');
+  playClickSound('flip');
+}
+
+tapHint.addEventListener('click', (e)=>{ e.stopPropagation(); flipCard(); });
+cardInnerEl.addEventListener('click', (e)=>{
+  if(e.target.closest('button')) return;
+  flipCard();
+});
+
+prevBtn.addEventListener('click', ()=>{
+  if(currentIndex > 0){
+    playClickSound('prev');
+    currentIndex--;
+    renderCard();
+  }
+});
+nextBtn.addEventListener('click', ()=>{
+  if(currentIndex < currentList.length - 1){
+    playClickSound('next');
+    currentIndex++;
+    renderCard();
+  }
+});
+backBtn.addEventListener('click', ()=>{
+  playClickSound('click');
+  viewEl.classList.remove('active');
+  menuEl.style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* کلیک روی دکمه‌های منو */
+document.querySelectorAll('.menu-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    playClickSound('click');
+    showSection(btn.dataset.set);
+  });
+});
+
+/* صفحه‌کلید */
+document.addEventListener('keydown', (e)=>{
+  if(!viewEl.classList.contains('active')) return;
+  if(e.key === 'ArrowLeft'){ nextBtn.click(); }
+  if(e.key === 'ArrowRight'){ prevBtn.click(); }
+  if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); flipCard(); }
+  if(e.key === 'Escape'){ backBtn.click(); }
+});
+</script>
+</body>
+</html>
